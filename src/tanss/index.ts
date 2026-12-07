@@ -5,6 +5,7 @@ import {
 	setTanssClientToken,
 } from './client'
 import { createDevicesResource, type DevicesResource } from './resources/devices'
+import { createEmployeesResource, type EmployeesResource } from './resources/employees'
 import { createOffersResource, type OffersResource } from './resources/offers'
 
 export type { CreateTanssClientOptions } from './client'
@@ -33,6 +34,7 @@ export { createTanssClientInstance, setTanssClientToken } from './client'
  */
 export class TanssClient {
 	readonly devices: DevicesResource
+	readonly employees: EmployeesResource
 	readonly offers: OffersResource
 
 	/**
@@ -44,6 +46,7 @@ export class TanssClient {
 	constructor(client: Client) {
 		this.instance = client
 		this.devices = createDevicesResource(client)
+		this.employees = createEmployeesResource(client)
 		this.offers = createOffersResource(client)
 	}
 

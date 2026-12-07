@@ -1,4 +1,16 @@
 # Changelog
+## Unreleased
+
+- updated `openapi/10.18.0.yaml` (adds e.g. `POST /api/v1/employees`, employee settings / skills / templates,
+  company documents, vacation requests, …) and regenerated the SDK
+- **breaking:** generated SDK functions no longer in the spec were removed:
+  `*ApiV1Holidays*` (now under `/api/v1/holidays/models/{modellId}/entries`),
+  `*ApiSystemhausOneV1ExternalIds` (now `*ApiErpV1ExternalIds`), `*ApiV1Bankaccounts*`, `*ApiV1ConfigValues*`
+- `TanssClient.employees` for `/api/v1/employees/...`: `create`, `get`, `update`, `remove`, `properties`,
+  `licenseStatus`, `additionalEmails`, `vcard`, `technicians`, `birthdays`, `ownState`,
+  `notWantedTechnicianAndVacationInfo`, `removeReachability`, plus `settings`, `skills`, `template`,
+  `avatars`, `departments`, `links`, `salutations` and `titles` sub-resources
+
 ## 0.4.0
 _2026-10-05_
 

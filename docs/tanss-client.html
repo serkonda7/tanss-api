@@ -54,7 +54,7 @@ code { font-family: ui-monospace, monospace; }
 <body>
 <header class="top">
 <h1>TANSS client (<code>createTanssClient</code>)</h1>
-<p class="sub">2 resources, 21 methods. All methods return the success body directly and throw <code>TanssApiError</code> on non-2xx. Regenerate with <code>bun run docs</code>.</p>
+<p class="sub">3 resources, 69 methods. All methods return the success body directly and throw <code>TanssApiError</code> on non-2xx. Regenerate with <code>bun run docs</code>.</p>
 <div class="controls">
 <input id="q" type="search" placeholder="Filter methods, e.g. devices, update, PUT /api/v1/pcs/..." autocomplete="off">
 <button type="button" id="expand">Expand all</button>
@@ -70,6 +70,7 @@ code { font-family: ui-monospace, monospace; }
 <a class="nav-link" href="#errors" data-target="errors">TanssApiError</a>
 <div class="side-label">Resources</div>
 <a class="nav-link" href="#tanss-devices" data-target="tanss-devices"><code>tanss.devices</code><span>15</span></a>
+<a class="nav-link" href="#tanss-employees" data-target="tanss-employees"><code>tanss.employees</code><span>48</span></a>
 <a class="nav-link" href="#tanss-offers" data-target="tanss-offers"><code>tanss.offers</code><span>6</span></a></nav></aside>
 <main>
 <h2 id="usage">Usage</h2>
@@ -191,6 +192,270 @@ ip addresses and guarantee. putapiv1peripheriesperipheryid put /api/v1/peripheri
 <h4><code>tanss.devices.components.remove(componentId: number): Promise&lt;void&gt;</code></h4>
 <p>Delete the component identified by `componentId`.</p>
 <div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/v1/components/{componentId}</code></span><span class="sdk">SDK: <code>deleteApiV1ComponentsComponentId</code></span></div>
+</article>
+</details>
+<details class="resource" id="tanss-employees" open>
+<summary><code>tanss.employees</code><span class="count">48 methods</span><span class="src">src/tanss/resources/employees.ts</span></summary>
+<p>Employees (`/api/v1/employees/...`): employee CRUD, settings aspects,<br>skills, templates, technicians, birthdays, the logged-in user's state,<br>avatars, quick-links and the departments / salutations / titles master data.</p>
+<article class="method" data-search="tanss.employees.create(body: createemployeebody): promise&lt;postapiv1employeesresponse&gt; create a new employee (master data). settings beyond the master data
+are maintained via `settings`. postapiv1employees post /api/v1/employees">
+<h4><code>tanss.employees.create(body: CreateEmployeeBody): Promise&lt;PostApiV1EmployeesResponse&gt;</code></h4>
+<p>Create a new employee (master data). Settings beyond the master data<br>are maintained via `settings`.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/v1/employees</code></span><span class="sdk">SDK: <code>postApiV1Employees</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.get(id: number): promise&lt;getapiv1employeesidresponse&gt; read the employee identified by `id`. the caller needs access to the
+employee's company. getapiv1employeesid get /api/v1/employees/{id}">
+<h4><code>tanss.employees.get(id: number): Promise&lt;GetApiV1EmployeesIdResponse&gt;</code></h4>
+<p>Read the employee identified by `id`. The caller needs access to the<br>employee's company.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/{id}</code></span><span class="sdk">SDK: <code>getApiV1EmployeesId</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.update(id: number, body: updateemployeebody): promise&lt;putapiv1employeesidresponse&gt; update the employee identified by `id`. field-level rights are honoured;
+requires company access and `employee_administration`. putapiv1employeesid put /api/v1/employees/{id}">
+<h4><code>tanss.employees.update(id: number, body: UpdateEmployeeBody): Promise&lt;PutApiV1EmployeesIdResponse&gt;</code></h4>
+<p>Update the employee identified by `id`. Field-level rights are honoured;<br>requires company access and `EMPLOYEE_ADMINISTRATION`.</p>
+<div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/v1/employees/{id}</code></span><span class="sdk">SDK: <code>putApiV1EmployeesId</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.remove(id: number, moveentitiestoemployee?: number): promise&lt;void&gt; delete the employee identified by `id`. pass `moveentitiestoemployee`
+to reassign the employee's entities to another employee. deleteapiv1employeesid delete /api/v1/employees/{id}">
+<h4><code>tanss.employees.remove(id: number, moveEntitiesToEmployee?: number): Promise&lt;void&gt;</code></h4>
+<p>Delete the employee identified by `id`. Pass `moveEntitiesToEmployee`<br>to reassign the employee's entities to another employee.</p>
+<div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/v1/employees/{id}</code></span><span class="sdk">SDK: <code>deleteApiV1EmployeesId</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.licensestatus(id: number): promise&lt;getapiv1employeesidlicensestatusresponse&gt; user license budget with respect to the employee identified by `id`. getapiv1employeesidlicensestatus get /api/v1/employees/{id}/licensestatus">
+<h4><code>tanss.employees.licenseStatus(id: number): Promise&lt;GetApiV1EmployeesIdLicenseStatusResponse&gt;</code></h4>
+<p>User license budget with respect to the employee identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/{id}/licenseStatus</code></span><span class="sdk">SDK: <code>getApiV1EmployeesIdLicenseStatus</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.additionalemails(id: number): promise&lt;getapiv1employeesidadditionalemailsresponse&gt; additional e-mail addresses of the employee identified by `id`. getapiv1employeesidadditionalemails get /api/v1/employees/{id}/additionalemails">
+<h4><code>tanss.employees.additionalEmails(id: number): Promise&lt;GetApiV1EmployeesIdAdditionalEmailsResponse&gt;</code></h4>
+<p>Additional e-mail addresses of the employee identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/{id}/additionalEmails</code></span><span class="sdk">SDK: <code>getApiV1EmployeesIdAdditionalEmails</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.vcard(id: number): promise&lt;getapiv1employeesidvcardresponse&gt; export the employee identified by `id` as vcard. getapiv1employeesidvcard get /api/v1/employees/{id}/vcard">
+<h4><code>tanss.employees.vcard(id: number): Promise&lt;GetApiV1EmployeesIdVcardResponse&gt;</code></h4>
+<p>Export the employee identified by `id` as vCard.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/{id}/vcard</code></span><span class="sdk">SDK: <code>getApiV1EmployeesIdVcard</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.properties(id: number, body: employeepropertiesbody, property?: string): promise&lt;postapiv1employeesidpropertiesresponse&gt; merge `body` into the employee identified by `id` (or an empty one when
+`id = 0`) and return the edit-dialog property/permission descriptor.
+optionally restrict the result to a single `property`. postapiv1employeesidproperties post /api/v1/employees/{id}/properties">
+<h4><code>tanss.employees.properties(id: number, body: EmployeePropertiesBody, property?: string): Promise&lt;PostApiV1EmployeesIdPropertiesResponse&gt;</code></h4>
+<p>Merge `body` into the employee identified by `id` (or an empty one when<br>`id = 0`) and return the edit-dialog property/permission descriptor.<br>Optionally restrict the result to a single `property`.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/v1/employees/{id}/properties</code></span><span class="sdk">SDK: <code>postApiV1EmployeesIdProperties</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.technicians(freelancercompanyid?: number): promise&lt;getapiv1employeestechniciansresponse&gt; list all technicians of the system, optionally restricted to the
+freelancers of `freelancercompanyid`. getapiv1employeestechnicians get /api/v1/employees/technicians">
+<h4><code>tanss.employees.technicians(freelancerCompanyId?: number): Promise&lt;GetApiV1EmployeesTechniciansResponse&gt;</code></h4>
+<p>List all technicians of the system, optionally restricted to the<br>freelancers of `freelancerCompanyId`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/technicians</code></span><span class="sdk">SDK: <code>getApiV1EmployeesTechnicians</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.birthdays(body: employeebirthdaysbody = {}): promise&lt;putapiv1employeesbirthdaysresponse&gt; list employees whose birthday falls within the given window. requires
+`view_birthday_of_all_employees`. putapiv1employeesbirthdays put /api/v1/employees/birthdays">
+<h4><code>tanss.employees.birthdays(body: EmployeeBirthdaysBody = {}): Promise&lt;PutApiV1EmployeesBirthdaysResponse&gt;</code></h4>
+<p>List employees whose birthday falls within the given window. Requires<br>`VIEW_BIRTHDAY_OF_ALL_EMPLOYEES`.</p>
+<div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/v1/employees/birthdays</code></span><span class="sdk">SDK: <code>putApiV1EmployeesBirthdays</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.ownstate(): promise&lt;getapiv1employeesownstateresponse&gt; session state of the logged-in user: employee record, user type, own
+company, rights, company access, api version and unseen events. getapiv1employeesownstate get /api/v1/employees/ownstate">
+<h4><code>tanss.employees.ownState(): Promise&lt;GetApiV1EmployeesOwnStateResponse&gt;</code></h4>
+<p>Session state of the logged-in user: employee record, user type, own<br>company, rights, company access, API version and unseen events.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/ownState</code></span><span class="sdk">SDK: <code>getApiV1EmployeesOwnState</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.notwantedtechnicianandvacationinfo(employeeid: number, companyid: number): promise&lt;getapiv1employeesnotwantedtechnicianandvacationinfosemployeeidcompanyidresponse&gt; whether `companyid` marked the technician `employeeid` as not wanted,
+plus the technician's current vacation status. getapiv1employeesnotwantedtechnicianandvacationinfosemployeeidcompanyid get /api/v1/employees/notwantedtechnicianandvacationinfos/{employeeid}/{companyid}">
+<h4><code>tanss.employees.notWantedTechnicianAndVacationInfo(employeeId: number, companyId: number): Promise&lt;GetApiV1EmployeesNotWantedTechnicianAndVacationInfosEmployeeIdCompanyIdResponse&gt;</code></h4>
+<p>Whether `companyId` marked the technician `employeeId` as &quot;not wanted&quot;,<br>plus the technician's current vacation status.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/notWantedTechnicianAndVacationInfos/{employeeId}/{companyId}</code></span><span class="sdk">SDK: <code>getApiV1EmployeesNotWantedTechnicianAndVacationInfosEmployeeIdCompanyId</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.removereachability(reachabilityid: number): promise&lt;void&gt; delete the reachability (availability window) entry identified by
+`reachabilityid`. deleteapiv1employeesidreachability delete /api/v1/employees/{id}/reachability">
+<h4><code>tanss.employees.removeReachability(reachabilityId: number): Promise&lt;void&gt;</code></h4>
+<p>Delete the reachability (availability window) entry identified by<br>`reachabilityId`.</p>
+<div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/v1/employees/{id}/reachability</code></span><span class="sdk">SDK: <code>deleteApiV1EmployeesIdReachability</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.settings.get(id: number): promise&lt;getapiv1employeesidsettingsresponse&gt; values of all settings aspects the caller may read. getapiv1employeesidsettings get /api/v1/employees/{id}/settings">
+<h4><code>tanss.employees.settings.get(id: number): Promise&lt;GetApiV1EmployeesIdSettingsResponse&gt;</code></h4>
+<p>Values of all settings aspects the caller may read.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/{id}/settings</code></span><span class="sdk">SDK: <code>getApiV1EmployeesIdSettings</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.settings.update(id: number, body: updateemployeesettingsbody): promise&lt;putapiv1employeesidsettingsresponse&gt; update settings aspects. send only the changed aspects and check
+`skippedforbidden` and `errors` in the result. putapiv1employeesidsettings put /api/v1/employees/{id}/settings">
+<h4><code>tanss.employees.settings.update(id: number, body: UpdateEmployeeSettingsBody): Promise&lt;PutApiV1EmployeesIdSettingsResponse&gt;</code></h4>
+<p>Update settings aspects. Send only the changed aspects and check<br>`skippedForbidden` and `errors` in the result.</p>
+<div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/v1/employees/{id}/settings</code></span><span class="sdk">SDK: <code>putApiV1EmployeesIdSettings</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.settings.meta(id: number): promise&lt;getapiv1employeesidsettingsmetaresponse&gt; which aspects the caller may read / write and which are locked by an
+employee template. getapiv1employeesidsettingsmeta get /api/v1/employees/{id}/settings/meta">
+<h4><code>tanss.employees.settings.meta(id: number): Promise&lt;GetApiV1EmployeesIdSettingsMetaResponse&gt;</code></h4>
+<p>Which aspects the caller may read / write and which are locked by an<br>employee template.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/{id}/settings/meta</code></span><span class="sdk">SDK: <code>getApiV1EmployeesIdSettingsMeta</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.settings.properties(id: number): promise&lt;getapiv1employeesidsettingspropertiesresponse&gt; select options and helper data per settings aspect. getapiv1employeesidsettingsproperties get /api/v1/employees/{id}/settings/properties">
+<h4><code>tanss.employees.settings.properties(id: number): Promise&lt;GetApiV1EmployeesIdSettingsPropertiesResponse&gt;</code></h4>
+<p>Select options and helper data per settings aspect.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/{id}/settings/properties</code></span><span class="sdk">SDK: <code>getApiV1EmployeesIdSettingsProperties</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.skills.get(id: number): promise&lt;getapiv1employeesidskillsresponse&gt; skills (with level) of the technician identified by `id`. getapiv1employeesidskills get /api/v1/employees/{id}/skills">
+<h4><code>tanss.employees.skills.get(id: number): Promise&lt;GetApiV1EmployeesIdSkillsResponse&gt;</code></h4>
+<p>Skills (with level) of the technician identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/{id}/skills</code></span><span class="sdk">SDK: <code>getApiV1EmployeesIdSkills</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.skills.update(id: number, body: updateemployeeskillsbody): promise&lt;putapiv1employeesidskillsresponse&gt; replace the skills of the technician identified by `id` (optimistic
+locking via `revision`). putapiv1employeesidskills put /api/v1/employees/{id}/skills">
+<h4><code>tanss.employees.skills.update(id: number, body: UpdateEmployeeSkillsBody): Promise&lt;PutApiV1EmployeesIdSkillsResponse&gt;</code></h4>
+<p>Replace the skills of the technician identified by `id` (optimistic<br>locking via `revision`).</p>
+<div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/v1/employees/{id}/skills</code></span><span class="sdk">SDK: <code>putApiV1EmployeesIdSkills</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.skills.suggeststatus(id: number): promise&lt;getapiv1employeesidskillssuggeststatusresponse&gt; whether an ai skill suggestion run is worthwhile for the employee.
+requires the ai connect module. getapiv1employeesidskillssuggeststatus get /api/v1/employees/{id}/skills/suggest/status">
+<h4><code>tanss.employees.skills.suggestStatus(id: number): Promise&lt;GetApiV1EmployeesIdSkillsSuggestStatusResponse&gt;</code></h4>
+<p>Whether an AI skill suggestion run is worthwhile for the employee.<br>Requires the AI Connect module.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/{id}/skills/suggest/status</code></span><span class="sdk">SDK: <code>getApiV1EmployeesIdSkillsSuggestStatus</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.skills.suggest(id: number, fresh?: boolean): promise&lt;postapiv1employeesidskillssuggestresponse&gt; let the tanss ai propose skill changes from the employee's service
+entries. with `fresh`, the last 12 months are evaluated again instead
+of only the entries since the last evaluation. requires the ai connect
+module. postapiv1employeesidskillssuggest post /api/v1/employees/{id}/skills/suggest">
+<h4><code>tanss.employees.skills.suggest(id: number, fresh?: boolean): Promise&lt;PostApiV1EmployeesIdSkillsSuggestResponse&gt;</code></h4>
+<p>Let the TANSS AI propose skill changes from the employee's service<br>entries. With `fresh`, the last 12 months are evaluated again instead<br>of only the entries since the last evaluation. Requires the AI Connect<br>module.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/v1/employees/{id}/skills/suggest</code></span><span class="sdk">SDK: <code>postApiV1EmployeesIdSkillsSuggest</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.skills.applysuggestions(id: number, body: applyskillsuggestionsbody): promise&lt;postapiv1employeesidskillssuggestapplyresponse&gt; apply accepted ai skill proposals. postapiv1employeesidskillssuggestapply post /api/v1/employees/{id}/skills/suggest/apply">
+<h4><code>tanss.employees.skills.applySuggestions(id: number, body: ApplySkillSuggestionsBody): Promise&lt;PostApiV1EmployeesIdSkillsSuggestApplyResponse&gt;</code></h4>
+<p>Apply accepted AI skill proposals.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/v1/employees/{id}/skills/suggest/apply</code></span><span class="sdk">SDK: <code>postApiV1EmployeesIdSkillsSuggestApply</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.template.get(id: number): promise&lt;getapiv1employeesidtemplateresponse&gt; employee template assigned to the employee identified by `id`. getapiv1employeesidtemplate get /api/v1/employees/{id}/template">
+<h4><code>tanss.employees.template.get(id: number): Promise&lt;GetApiV1EmployeesIdTemplateResponse&gt;</code></h4>
+<p>Employee template assigned to the employee identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/{id}/template</code></span><span class="sdk">SDK: <code>getApiV1EmployeesIdTemplate</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.template.assign(id: number, body: assignemployeetemplatebody): promise&lt;putapiv1employeesidtemplateresponse&gt; assign an employee template to the employee identified by `id`. putapiv1employeesidtemplate put /api/v1/employees/{id}/template">
+<h4><code>tanss.employees.template.assign(id: number, body: AssignEmployeeTemplateBody): Promise&lt;PutApiV1EmployeesIdTemplateResponse&gt;</code></h4>
+<p>Assign an employee template to the employee identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/v1/employees/{id}/template</code></span><span class="sdk">SDK: <code>putApiV1EmployeesIdTemplate</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.template.remove(id: number): promise&lt;void&gt; remove the employee template assignment. deleteapiv1employeesidtemplate delete /api/v1/employees/{id}/template">
+<h4><code>tanss.employees.template.remove(id: number): Promise&lt;void&gt;</code></h4>
+<p>Remove the employee template assignment.</p>
+<div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/v1/employees/{id}/template</code></span><span class="sdk">SDK: <code>deleteApiV1EmployeesIdTemplate</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.avatars.list(employeeids: number[]): promise&lt;getapiv1employeesavatarsresponse&gt; avatar records for the given employees. getapiv1employeesavatars get /api/v1/employees/avatars">
+<h4><code>tanss.employees.avatars.list(employeeIds: number[]): Promise&lt;GetApiV1EmployeesAvatarsResponse&gt;</code></h4>
+<p>Avatar records for the given employees.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/avatars</code></span><span class="sdk">SDK: <code>getApiV1EmployeesAvatars</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.avatars.get(id: number): promise&lt;getapiv1employeesidavatarresponse&gt; avatar record (base64 payload) of the employee identified by `id`. getapiv1employeesidavatar get /api/v1/employees/{id}/avatar">
+<h4><code>tanss.employees.avatars.get(id: number): Promise&lt;GetApiV1EmployeesIdAvatarResponse&gt;</code></h4>
+<p>Avatar record (base64 payload) of the employee identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/{id}/avatar</code></span><span class="sdk">SDK: <code>getApiV1EmployeesIdAvatar</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.avatars.upload(id: number, avatar: blob | file): promise&lt;postapiv1employeesidavatarresponse&gt; upload a new avatar image. tanss only allows this for the logged-in
+user's own id. postapiv1employeesidavatar post /api/v1/employees/{id}/avatar">
+<h4><code>tanss.employees.avatars.upload(id: number, avatar: Blob | File): Promise&lt;PostApiV1EmployeesIdAvatarResponse&gt;</code></h4>
+<p>Upload a new avatar image. TANSS only allows this for the logged-in<br>user's own id.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/v1/employees/{id}/avatar</code></span><span class="sdk">SDK: <code>postApiV1EmployeesIdAvatar</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.avatars.remove(id: number): promise&lt;void&gt; delete the avatar image. tanss only allows this for the logged-in
+user's own id. deleteapiv1employeesidavatar delete /api/v1/employees/{id}/avatar">
+<h4><code>tanss.employees.avatars.remove(id: number): Promise&lt;void&gt;</code></h4>
+<p>Delete the avatar image. TANSS only allows this for the logged-in<br>user's own id.</p>
+<div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/v1/employees/{id}/avatar</code></span><span class="sdk">SDK: <code>deleteApiV1EmployeesIdAvatar</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.departments.list(): promise&lt;getapiv1employeesdepartmentsresponse&gt; list all departments of the own company. getapiv1employeesdepartments get /api/v1/employees/departments">
+<h4><code>tanss.employees.departments.list(): Promise&lt;GetApiV1EmployeesDepartmentsResponse&gt;</code></h4>
+<p>List all departments of the own company.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/departments</code></span><span class="sdk">SDK: <code>getApiV1EmployeesDepartments</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.departments.get(id: number): promise&lt;getapiv1employeesdepartmentsidresponse&gt; read the department identified by `id`. getapiv1employeesdepartmentsid get /api/v1/employees/departments/{id}">
+<h4><code>tanss.employees.departments.get(id: number): Promise&lt;GetApiV1EmployeesDepartmentsIdResponse&gt;</code></h4>
+<p>Read the department identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/departments/{id}</code></span><span class="sdk">SDK: <code>getApiV1EmployeesDepartmentsId</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.departments.create(body: createemployeedepartmentbody): promise&lt;postapiv1employeesdepartmentsresponse&gt; create a department. postapiv1employeesdepartments post /api/v1/employees/departments">
+<h4><code>tanss.employees.departments.create(body: CreateEmployeeDepartmentBody): Promise&lt;PostApiV1EmployeesDepartmentsResponse&gt;</code></h4>
+<p>Create a department.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/v1/employees/departments</code></span><span class="sdk">SDK: <code>postApiV1EmployeesDepartments</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.departments.update(id: number, body: updateemployeedepartmentbody): promise&lt;putapiv1employeesdepartmentsidresponse&gt; update the department identified by `id`. putapiv1employeesdepartmentsid put /api/v1/employees/departments/{id}">
+<h4><code>tanss.employees.departments.update(id: number, body: UpdateEmployeeDepartmentBody): Promise&lt;PutApiV1EmployeesDepartmentsIdResponse&gt;</code></h4>
+<p>Update the department identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/v1/employees/departments/{id}</code></span><span class="sdk">SDK: <code>putApiV1EmployeesDepartmentsId</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.departments.remove(id: number): promise&lt;void&gt; delete the department identified by `id`. deleteapiv1employeesdepartmentsid delete /api/v1/employees/departments/{id}">
+<h4><code>tanss.employees.departments.remove(id: number): Promise&lt;void&gt;</code></h4>
+<p>Delete the department identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/v1/employees/departments/{id}</code></span><span class="sdk">SDK: <code>deleteApiV1EmployeesDepartmentsId</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.links.list(): promise&lt;getapiv1employeeslinksresponse&gt; list the logged-in user's quick-links (bookmarks). getapiv1employeeslinks get /api/v1/employees/links">
+<h4><code>tanss.employees.links.list(): Promise&lt;GetApiV1EmployeesLinksResponse&gt;</code></h4>
+<p>List the logged-in user's quick-links (bookmarks).</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/links</code></span><span class="sdk">SDK: <code>getApiV1EmployeesLinks</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.links.create(body: createemployeelinkbody): promise&lt;postapiv1employeeslinksresponse&gt; create a quick-link for the logged-in user. postapiv1employeeslinks post /api/v1/employees/links">
+<h4><code>tanss.employees.links.create(body: CreateEmployeeLinkBody): Promise&lt;PostApiV1EmployeesLinksResponse&gt;</code></h4>
+<p>Create a quick-link for the logged-in user.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/v1/employees/links</code></span><span class="sdk">SDK: <code>postApiV1EmployeesLinks</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.links.update(id: number, body: updateemployeelinkbody): promise&lt;putapiv1employeeslinksidresponse&gt; update the quick-link identified by `id`. putapiv1employeeslinksid put /api/v1/employees/links/{id}">
+<h4><code>tanss.employees.links.update(id: number, body: UpdateEmployeeLinkBody): Promise&lt;PutApiV1EmployeesLinksIdResponse&gt;</code></h4>
+<p>Update the quick-link identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/v1/employees/links/{id}</code></span><span class="sdk">SDK: <code>putApiV1EmployeesLinksId</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.links.remove(id: number): promise&lt;void&gt; delete the quick-link identified by `id`. deleteapiv1employeeslinksid delete /api/v1/employees/links/{id}">
+<h4><code>tanss.employees.links.remove(id: number): Promise&lt;void&gt;</code></h4>
+<p>Delete the quick-link identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/v1/employees/links/{id}</code></span><span class="sdk">SDK: <code>deleteApiV1EmployeesLinksId</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.salutations.list(): promise&lt;getapiv1employeessalutationsresponse&gt; list all salutations. getapiv1employeessalutations get /api/v1/employees/salutations">
+<h4><code>tanss.employees.salutations.list(): Promise&lt;GetApiV1EmployeesSalutationsResponse&gt;</code></h4>
+<p>List all salutations.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/salutations</code></span><span class="sdk">SDK: <code>getApiV1EmployeesSalutations</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.salutations.get(id: number): promise&lt;getapiv1employeessalutationsidresponse&gt; read the salutation identified by `id`. getapiv1employeessalutationsid get /api/v1/employees/salutations/{id}">
+<h4><code>tanss.employees.salutations.get(id: number): Promise&lt;GetApiV1EmployeesSalutationsIdResponse&gt;</code></h4>
+<p>Read the salutation identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/salutations/{id}</code></span><span class="sdk">SDK: <code>getApiV1EmployeesSalutationsId</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.salutations.create(body: createsalutationbody): promise&lt;postapiv1employeessalutationsresponse&gt; create a salutation. postapiv1employeessalutations post /api/v1/employees/salutations">
+<h4><code>tanss.employees.salutations.create(body: CreateSalutationBody): Promise&lt;PostApiV1EmployeesSalutationsResponse&gt;</code></h4>
+<p>Create a salutation.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/v1/employees/salutations</code></span><span class="sdk">SDK: <code>postApiV1EmployeesSalutations</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.salutations.update(id: number, body: updatesalutationbody): promise&lt;putapiv1employeessalutationsidresponse&gt; update the salutation identified by `id`. putapiv1employeessalutationsid put /api/v1/employees/salutations/{id}">
+<h4><code>tanss.employees.salutations.update(id: number, body: UpdateSalutationBody): Promise&lt;PutApiV1EmployeesSalutationsIdResponse&gt;</code></h4>
+<p>Update the salutation identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/v1/employees/salutations/{id}</code></span><span class="sdk">SDK: <code>putApiV1EmployeesSalutationsId</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.salutations.remove(id: number): promise&lt;void&gt; delete the salutation identified by `id`. deleteapiv1employeessalutationsid delete /api/v1/employees/salutations/{id}">
+<h4><code>tanss.employees.salutations.remove(id: number): Promise&lt;void&gt;</code></h4>
+<p>Delete the salutation identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/v1/employees/salutations/{id}</code></span><span class="sdk">SDK: <code>deleteApiV1EmployeesSalutationsId</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.titles.list(): promise&lt;getapiv1employeestitlesresponse&gt; list all employee titles. getapiv1employeestitles get /api/v1/employees/titles">
+<h4><code>tanss.employees.titles.list(): Promise&lt;GetApiV1EmployeesTitlesResponse&gt;</code></h4>
+<p>List all employee titles.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/titles</code></span><span class="sdk">SDK: <code>getApiV1EmployeesTitles</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.titles.get(id: number): promise&lt;getapiv1employeestitlesidresponse&gt; read the employee title identified by `id`. getapiv1employeestitlesid get /api/v1/employees/titles/{id}">
+<h4><code>tanss.employees.titles.get(id: number): Promise&lt;GetApiV1EmployeesTitlesIdResponse&gt;</code></h4>
+<p>Read the employee title identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/employees/titles/{id}</code></span><span class="sdk">SDK: <code>getApiV1EmployeesTitlesId</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.titles.create(body: createemployeetitlebody): promise&lt;postapiv1employeestitlesresponse&gt; create an employee title. postapiv1employeestitles post /api/v1/employees/titles">
+<h4><code>tanss.employees.titles.create(body: CreateEmployeeTitleBody): Promise&lt;PostApiV1EmployeesTitlesResponse&gt;</code></h4>
+<p>Create an employee title.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/v1/employees/titles</code></span><span class="sdk">SDK: <code>postApiV1EmployeesTitles</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.titles.update(id: number, body: updateemployeetitlebody): promise&lt;putapiv1employeestitlesidresponse&gt; update the employee title identified by `id`. putapiv1employeestitlesid put /api/v1/employees/titles/{id}">
+<h4><code>tanss.employees.titles.update(id: number, body: UpdateEmployeeTitleBody): Promise&lt;PutApiV1EmployeesTitlesIdResponse&gt;</code></h4>
+<p>Update the employee title identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/v1/employees/titles/{id}</code></span><span class="sdk">SDK: <code>putApiV1EmployeesTitlesId</code></span></div>
+</article>
+<article class="method" data-search="tanss.employees.titles.remove(id: number): promise&lt;void&gt; delete the employee title identified by `id`. deleteapiv1employeestitlesid delete /api/v1/employees/titles/{id}">
+<h4><code>tanss.employees.titles.remove(id: number): Promise&lt;void&gt;</code></h4>
+<p>Delete the employee title identified by `id`.</p>
+<div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/v1/employees/titles/{id}</code></span><span class="sdk">SDK: <code>deleteApiV1EmployeesTitlesId</code></span></div>
 </article>
 </details>
 <details class="resource" id="tanss-offers" open>

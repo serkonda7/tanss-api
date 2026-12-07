@@ -166,8 +166,10 @@ const pc = await tanss.devices.pcs.get(123)
 await tanss.devices.pcs.update(123, { ...pc.content, description: 'Updated' })
 ```
 
-Available resources: `devices` (`pcs`, `peripheries`, `components`) and
-`offers` (ERP selections).
+Available resources: `devices` (`pcs`, `peripheries`, `components`),
+`employees` (incl. `settings`, `skills`, `template`, `avatars`, `departments`,
+`links`, `salutations`, `titles`)
+and `offers` (ERP selections).
 
 Full method reference: [`docs/tanss-client.html`](./docs/tanss-client.html).
 
