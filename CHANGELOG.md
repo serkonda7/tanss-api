@@ -1,5 +1,6 @@
 # Changelog
-## Unreleased
+## 0.5.0
+_2026-12-07_
 
 - updated `openapi/10.18.0.yaml` (adds e.g. `POST /api/v1/employees`, employee settings / skills / templates,
   company documents, vacation requests, …) and regenerated the SDK
