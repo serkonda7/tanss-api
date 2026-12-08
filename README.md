@@ -3,18 +3,11 @@
 [![npm version][npm-badge]][npm-link]
 [![npm updated][npm-date-badge]][npm-link]
 
-TypeScript client for the TANSS API.
+TypeScript client for the TANSS API _(v10.18.0)_.
 
-
-## ℹ️ Disclaimer
-This project is an _unofficial_ API client for TANSS.
-
-It is not affiliated with, endorsed by, or sponsored by TANSS or its owners.
-TANSS and related trademarks remain the property of their respective owners.
-
-Use of this package requires valid access to a TANSS installation and appropriate API permissions.
-
-The authors provide this client as-is and make no guarantees regarding correctness, availability, compatibility, or future changes of the TANSS API.
+> **Disclaimer:**
+> _unofficial_ client, not affiliated with or endorsed by TANSS or HUCK IT GmbH; trademarks belong to their owners.
+> Requires access to a TANSS installation with appropriate API permissions. Provided as-is, without warranty.
 
 
 ## 📦 Installation
