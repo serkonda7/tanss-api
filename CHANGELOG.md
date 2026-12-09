@@ -6,6 +6,9 @@
 - `TanssClient.tags`: `list`, `assign`
 - `TanssClient.manufacturers`: `list`
 - `TanssClient.supports`: `list`
+- **fix:** `TanssErpClient.tickets.upload` now sends one (empty) `descriptions` part per file for multi-file uploads
+  without descriptions — TANSS rejected those with `400`. It additionally accepts plain `Blob`/`File`s or
+  `{ file, description }` entries and an `{ internal }` option; the raw body form still works
 
 ## 0.5.0
 _2026-12-07_

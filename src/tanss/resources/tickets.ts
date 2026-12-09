@@ -22,6 +22,17 @@ import type {
 	PutApiV1TicketsResponse,
 } from '../../generated/types.gen'
 import { ensureData } from '../../shared/errors'
+import {
+	type TicketUploadInput,
+	type TicketUploadOptions,
+	toTicketUploadBody,
+} from '../../shared/upload'
+
+export type {
+	TicketUploadFile,
+	TicketUploadInput,
+	TicketUploadOptions,
+} from '../../shared/upload'
 
 export type CreateTicketBody = PostApiV1TicketsData['body']
 export type TicketsListBody = PutApiV1TicketsData['body']
@@ -33,42 +44,6 @@ export interface CreateTicketOptions {
 	 * Defaults to `true`.
 	 */
 	remitterCheck?: boolean
-}
-
-/**
- * A file to upload into a ticket, optionally with a description.
- */
-export interface TicketUploadFile {
-	file: Blob | File
-	description?: string
-}
-
-export interface TicketUploadOptions {
-	/**
-	 * Mark the uploaded file(s) as internal (not visible to customers).
-	 */
-	internal?: boolean
-}
-
-/**
- * Build the multipart body for `POST /api/v1/tickets/{ticketId}/upload`.
- *
- * TANSS rejects the request when the number of `descriptions` parts does not
- * match the number of `files`, so descriptions are either sent for every
- * file (missing ones as empty strings) or omitted entirely.
- */
-function toUploadBody(
-	files: Blob | File | TicketUploadFile | ReadonlyArray<Blob | File | TicketUploadFile>,
-	options: TicketUploadOptions,
-) {
-	const list = (Array.isArray(files) ? files : [files]) as Array<Blob | File | TicketUploadFile>
-	const entries = list.map((f) => (f instanceof Blob ? { file: f } : f))
-	const hasDescriptions = entries.some((e) => e.description !== undefined)
-	return {
-		files: entries.map((e) => e.file),
-		descriptions: hasDescriptions ? entries.map((e) => e.description ?? '') : undefined,
-		internal: options.internal,
-	}
 }
 
 /**
@@ -134,13 +109,13 @@ export function createTicketsResource(client: Client) {
 		 */
 		async upload(
 			ticketId: number,
-			files: Blob | File | TicketUploadFile | ReadonlyArray<Blob | File | TicketUploadFile>,
+			files: TicketUploadInput,
 			options: TicketUploadOptions = {},
 		): Promise<PostApiV1TicketsTicketIdUploadResponse> {
 			return ensureData(
 				await postApiV1TicketsTicketIdUpload({
 					path: { ticketId },
-					body: toUploadBody(files, options),
+					body: toTicketUploadBody(files, options),
 					client,
 				}),
 				'tanss.tickets.upload',

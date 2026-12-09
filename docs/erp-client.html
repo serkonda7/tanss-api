@@ -363,9 +363,20 @@ the endpoint takes a raw string body (no json wrapping). postapierpv1customers p
 <p>List all active ticket types configured in TANSS.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/tickets/types</code></span><span class="sdk">SDK: <code>getApiErpV1TicketsTypes</code></span></div>
 </article>
-<article class="method" data-search="erp.tickets.upload(ticketid: number, files: uploadticketfilebody): promise&lt;postapierpv1ticketsticketiduploadresponse&gt; upload a document or image into the given ticket. postapierpv1ticketsticketidupload post /api/erp/v1/tickets/{ticketid}/upload">
-<h4><code>erp.tickets.upload(ticketId: number, files: UploadTicketFileBody): Promise&lt;PostApiErpV1TicketsTicketIdUploadResponse&gt;</code></h4>
-<p>Upload a document or image into the given ticket.</p>
+<article class="method" data-search="erp.tickets.upload(ticketid: number, files: ticketuploadinput | uploadticketfilebody, options: ticketuploadoptions = {}): promise&lt;postapierpv1ticketsticketiduploadresponse&gt; upload one or more documents or images into the given ticket.
+
+accepts plain `blob`/`file`s, `{ file, description }` entries, or a
+raw `{ files, descriptions?, internal? }` body. with several files,
+one `descriptions` part per file is sent (empty where none is given)
+since tanss answers `400` otherwise.
+
+```ts
+await erp.tickets.upload(42, [{ file: pdf, description: 'invoice' }, screenshot])
+``` postapierpv1ticketsticketidupload post /api/erp/v1/tickets/{ticketid}/upload">
+<h4><code>erp.tickets.upload(ticketId: number, files: TicketUploadInput | UploadTicketFileBody, options: TicketUploadOptions = {}): Promise&lt;PostApiErpV1TicketsTicketIdUploadResponse&gt;</code></h4>
+<p>Upload one or more documents or images into the given ticket.</p>
+<p>Accepts plain `Blob`/`File`s, `{ file, description }` entries, or a<br>raw `{ files, descriptions?, internal? }` body. With several files,<br>one `descriptions` part per file is sent (empty where none is given)<br>since TANSS answers `400` otherwise.</p>
+<p>```ts<br>await erp.tickets.upload(42, [{ file: pdf, description: 'Invoice' }, screenshot])<br>```</p>
 <div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/erp/v1/tickets/{ticketId}/upload</code></span><span class="sdk">SDK: <code>postApiErpV1TicketsTicketIdUpload</code></span></div>
 </article>
 </details>

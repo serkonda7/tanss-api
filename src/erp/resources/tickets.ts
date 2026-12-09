@@ -14,6 +14,17 @@ import type {
 	PostApiErpV1TicketsTicketIdUploadResponse,
 } from '../../generated/types.gen'
 import { ensureData } from '../../shared/errors'
+import {
+	type TicketUploadInput,
+	type TicketUploadOptions,
+	toTicketUploadBody,
+} from '../../shared/upload'
+
+export type {
+	TicketUploadFile,
+	TicketUploadInput,
+	TicketUploadOptions,
+} from '../../shared/upload'
 
 export type CreateErpTicketBody = PostApiErpV1TicketsData['body']
 export type UploadTicketFileBody = NonNullable<PostApiErpV1TicketsTicketIdUploadData['body']>
@@ -43,16 +54,26 @@ export function createTicketsResource(client: Client) {
 			return ensureData(await getApiErpV1TicketsTypes({ client }), 'erp.tickets.types')
 		},
 		/**
-		 * Upload a document or image into the given ticket.
+		 * Upload one or more documents or images into the given ticket.
+		 *
+		 * Accepts plain `Blob`/`File`s, `{ file, description }` entries, or a
+		 * raw `{ files, descriptions?, internal? }` body. With several files,
+		 * one `descriptions` part per file is sent (empty where none is given)
+		 * since TANSS answers `400` otherwise.
+		 *
+		 * ```ts
+		 * await erp.tickets.upload(42, [{ file: pdf, description: 'Invoice' }, screenshot])
+		 * ```
 		 */
 		async upload(
 			ticketId: number,
-			files: UploadTicketFileBody,
+			files: TicketUploadInput | UploadTicketFileBody,
+			options: TicketUploadOptions = {},
 		): Promise<PostApiErpV1TicketsTicketIdUploadResponse> {
 			return ensureData(
 				await postApiErpV1TicketsTicketIdUpload({
 					path: { ticketId },
-					body: files,
+					body: toTicketUploadBody(files, options),
 					client,
 				}),
 				'erp.tickets.upload',

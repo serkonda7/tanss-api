@@ -554,7 +554,7 @@ returns the fully saved ticket including its new `id`. postapiv1tickets post /ap
 <p>List tickets using arbitrary filter, sort and pagination criteria<br>(`TicketConfiguration`).</p>
 <div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/v1/tickets</code></span><span class="sdk">SDK: <code>putApiV1Tickets</code></span></div>
 </article>
-<article class="method" data-search="tanss.tickets.upload(ticketid: number, files: blob | file | ticketuploadfile | readonlyarray&lt;blob | file | ticketuploadfile&gt;, options: ticketuploadoptions = {}): promise&lt;postapiv1ticketsticketiduploadresponse&gt; upload one or more files into the ticket identified by `ticketid`.
+<article class="method" data-search="tanss.tickets.upload(ticketid: number, files: ticketuploadinput, options: ticketuploadoptions = {}): promise&lt;postapiv1ticketsticketiduploadresponse&gt; upload one or more files into the ticket identified by `ticketid`.
 
 images (`jpg`, `jpeg`, `png`, `gif`) end up as ticket screenshots,
 `eml` / `msg` as ticket e-mails, everything else as ticket documents.
@@ -568,7 +568,7 @@ await tanss.tickets.upload(42, [
   screenshot,
 ], { internal: true })
 ``` postapiv1ticketsticketidupload post /api/v1/tickets/{ticketid}/upload">
-<h4><code>tanss.tickets.upload(ticketId: number, files: Blob | File | TicketUploadFile | ReadonlyArray&lt;Blob | File | TicketUploadFile&gt;, options: TicketUploadOptions = {}): Promise&lt;PostApiV1TicketsTicketIdUploadResponse&gt;</code></h4>
+<h4><code>tanss.tickets.upload(ticketId: number, files: TicketUploadInput, options: TicketUploadOptions = {}): Promise&lt;PostApiV1TicketsTicketIdUploadResponse&gt;</code></h4>
 <p>Upload one or more files into the ticket identified by `ticketId`.</p>
 <p>Images (`jpg`, `jpeg`, `png`, `gif`) end up as ticket screenshots,<br>`eml` / `msg` as ticket e-mails, everything else as ticket documents.</p>
 <p>The request succeeds as soon as it was processed — check<br>`content.files[].status` to see whether each file was stored.</p>
