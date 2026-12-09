@@ -1,4 +1,12 @@
 # Changelog
+## Unreleased
+
+- `TanssClient.tickets`: `create`, `get`, `list`, `upload` (files with optional per-file descriptions and `internal`
+  flag), plus `documents` / `screenshots` sub-resources with `list` and `downloadLink`
+- `TanssClient.tags`: `list`, `assign`
+- `TanssClient.manufacturers`: `list`
+- `TanssClient.supports`: `list`
+
 ## 0.5.0
 _2026-12-07_
 

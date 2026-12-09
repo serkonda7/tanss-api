@@ -117,7 +117,7 @@ erp.setToken(nextToken) // rotate without rebuilding</code></pre>
 }</code></pre>
 <h2 id="errors">TanssApiError</h2>
 <p>Thrown on any non-2xx response. Fields: <code>message</code>, <code>status?</code>, <code>body</code>, <code>request?</code>, <code>response?</code>. Catch with <code>error instanceof TanssApiError</code>.</p>
-<p><strong>Note:</strong> <code>/api/v1/...</code> routes that need a normal user session token (devices, employees, offer ERP selections) live on <code>createTanssClient</code> (<a href="./tanss-client.html">reference</a>).</p>
+<p><strong>Note:</strong> <code>/api/v1/...</code> routes that need a normal user session token (devices, employees, tickets, tags, supports, offer ERP selections) live on <code>createTanssClient</code> (<a href="./tanss-client.html">reference</a>).</p>
 <h2 id="resources">Resources</h2>
 <details class="resource" id="erp-accountingTypes" open>
 <summary><code>erp.accountingTypes</code><span class="count">4 methods</span><span class="src">src/erp/resources/accountingTypes.ts</span></summary>

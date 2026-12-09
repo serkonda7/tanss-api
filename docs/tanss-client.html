@@ -54,7 +54,7 @@ code { font-family: ui-monospace, monospace; }
 <body>
 <header class="top">
 <h1>TANSS client (<code>createTanssClient</code>)</h1>
-<p class="sub">3 resources, 69 methods. All methods return the success body directly and throw <code>TanssApiError</code> on non-2xx. Regenerate with <code>bun run docs</code>.</p>
+<p class="sub">7 resources, 81 methods. All methods return the success body directly and throw <code>TanssApiError</code> on non-2xx. Regenerate with <code>bun run docs</code>.</p>
 <div class="controls">
 <input id="q" type="search" placeholder="Filter methods, e.g. devices, update, PUT /api/v1/pcs/..." autocomplete="off">
 <button type="button" id="expand">Expand all</button>
@@ -71,7 +71,11 @@ code { font-family: ui-monospace, monospace; }
 <div class="side-label">Resources</div>
 <a class="nav-link" href="#tanss-devices" data-target="tanss-devices"><code>tanss.devices</code><span>15</span></a>
 <a class="nav-link" href="#tanss-employees" data-target="tanss-employees"><code>tanss.employees</code><span>48</span></a>
-<a class="nav-link" href="#tanss-offers" data-target="tanss-offers"><code>tanss.offers</code><span>6</span></a></nav></aside>
+<a class="nav-link" href="#tanss-manufacturers" data-target="tanss-manufacturers"><code>tanss.manufacturers</code><span>1</span></a>
+<a class="nav-link" href="#tanss-offers" data-target="tanss-offers"><code>tanss.offers</code><span>6</span></a>
+<a class="nav-link" href="#tanss-supports" data-target="tanss-supports"><code>tanss.supports</code><span>1</span></a>
+<a class="nav-link" href="#tanss-tags" data-target="tanss-tags"><code>tanss.tags</code><span>2</span></a>
+<a class="nav-link" href="#tanss-tickets" data-target="tanss-tickets"><code>tanss.tickets</code><span>8</span></a></nav></aside>
 <main>
 <h2 id="usage">Usage</h2>
 <pre><code>import { createTanssClient } from 'tanss-api'
@@ -458,6 +462,15 @@ user's own id. deleteapiv1employeesidavatar delete /api/v1/employees/{id}/avatar
 <div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/v1/employees/titles/{id}</code></span><span class="sdk">SDK: <code>deleteApiV1EmployeesTitlesId</code></span></div>
 </article>
 </details>
+<details class="resource" id="tanss-manufacturers" open>
+<summary><code>tanss.manufacturers</code><span class="count">1 methods</span><span class="src">src/tanss/resources/manufacturers.ts</span></summary>
+<p>Manufacturers (`/api/v1/manufacturers`): master data referenced by<br>devices and components.</p>
+<article class="method" data-search="tanss.manufacturers.list(): promise&lt;getapiv1manufacturersresponse&gt; list all manufacturers. getapiv1manufacturers get /api/v1/manufacturers">
+<h4><code>tanss.manufacturers.list(): Promise&lt;GetApiV1ManufacturersResponse&gt;</code></h4>
+<p>List all manufacturers.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/manufacturers</code></span><span class="sdk">SDK: <code>getApiV1Manufacturers</code></span></div>
+</article>
+</details>
 <details class="resource" id="tanss-offers" open>
 <summary><code>tanss.offers</code><span class="count">6 methods</span><span class="src">src/tanss/resources/offers.ts</span></summary>
 <p>Offer ERP selections (`/api/v1/offers/erpSelections*`): material<br>selections used in offer templates.</p>
@@ -490,6 +503,99 @@ user's own id. deleteapiv1employeesidavatar delete /api/v1/employees/{id}/avatar
 <h4><code>tanss.offers.matPickerBySelection(erpSelectionId: number): Promise&lt;GetApiV1OffersErpSelectionsMatPickerErpSelectionIdResponse&gt;</code></h4>
 <p>List materials of the picker scoped to a given ERP selection.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/offers/erpSelections/matPicker/{erpSelectionId}</code></span><span class="sdk">SDK: <code>getApiV1OffersErpSelectionsMatPickerErpSelectionId</code></span></div>
+</article>
+</details>
+<details class="resource" id="tanss-supports" open>
+<summary><code>tanss.supports</code><span class="count">1 methods</span><span class="src">src/tanss/resources/supports.ts</span></summary>
+<p>Supports / appointments (`/api/v1/supports`): service entries booked on<br>tickets.</p>
+<article class="method" data-search="tanss.supports.list(body: supportslistbody = {}): promise&lt;putapiv1supportslistresponse&gt; list supports matching the given filter configuration (timeframe,
+companies, employees, ...). `meta.linkedentities` resolves the
+referenced ids and `meta.listproperties.supports` carries per-entry
+extras such as durations and edit/delete permissions. putapiv1supportslist put /api/v1/supports/list">
+<h4><code>tanss.supports.list(body: SupportsListBody = {}): Promise&lt;PutApiV1SupportsListResponse&gt;</code></h4>
+<p>List supports matching the given filter configuration (timeframe,<br>companies, employees, ...). `meta.linkedEntities` resolves the<br>referenced ids and `meta.listProperties.supports` carries per-entry<br>extras such as durations and edit/delete permissions.</p>
+<div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/v1/supports/list</code></span><span class="sdk">SDK: <code>putApiV1SupportsList</code></span></div>
+</article>
+</details>
+<details class="resource" id="tanss-tags" open>
+<summary><code>tanss.tags</code><span class="count">2 methods</span><span class="src">src/tanss/resources/tags.ts</span></summary>
+<p>Tags (`/api/v1/tags`): list tags and assign them to entities such as<br>tickets. Requires a technician or freelancer login.</p>
+<article class="method" data-search="tanss.tags.list(): promise&lt;getapiv1tagsresponse&gt; list all tags. getapiv1tags get /api/v1/tags">
+<h4><code>tanss.tags.list(): Promise&lt;GetApiV1TagsResponse&gt;</code></h4>
+<p>List all tags.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/tags</code></span><span class="sdk">SDK: <code>getApiV1Tags</code></span></div>
+</article>
+<article class="method" data-search="tanss.tags.assign(body: tagassignmentbody): promise&lt;postapiv1tagsassignmentresponse&gt; assign the tag `tagid` to the entity identified by `linktypeid` /
+`linkid`. the caller needs access to that entity. postapiv1tagsassignment post /api/v1/tags/assignment">
+<h4><code>tanss.tags.assign(body: TagAssignmentBody): Promise&lt;PostApiV1TagsAssignmentResponse&gt;</code></h4>
+<p>Assign the tag `tagId` to the entity identified by `linkTypeId` /<br>`linkId`. The caller needs access to that entity.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/v1/tags/assignment</code></span><span class="sdk">SDK: <code>postApiV1TagsAssignment</code></span></div>
+</article>
+</details>
+<details class="resource" id="tanss-tickets" open>
+<summary><code>tanss.tickets</code><span class="count">8 methods</span><span class="src">src/tanss/resources/tickets.ts</span></summary>
+<p>Tickets (`/api/v1/tickets/...`): create, read and list tickets, upload<br>files into a ticket and resolve download links for its documents and<br>images.</p>
+<article class="method" data-search="tanss.tickets.create(body: createticketbody, options: createticketoptions = {}): promise&lt;postapiv1ticketsresponse&gt; create a ticket. the body needs at least `companyid`, `subject` and a
+`remitterid` (unless `remittercheck: false`). projects may carry
+`subtickets[]`, and tag assignments can be sent under `tags[]`.
+returns the fully saved ticket including its new `id`. postapiv1tickets post /api/v1/tickets">
+<h4><code>tanss.tickets.create(body: CreateTicketBody, options: CreateTicketOptions = {}): Promise&lt;PostApiV1TicketsResponse&gt;</code></h4>
+<p>Create a ticket. The body needs at least `companyId`, `subject` and a<br>`remitterId` (unless `remitterCheck: false`). Projects may carry<br>`subTickets[]`, and tag assignments can be sent under `tags[]`.<br>Returns the fully saved ticket including its new `id`.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/v1/tickets</code></span><span class="sdk">SDK: <code>postApiV1Tickets</code></span></div>
+</article>
+<article class="method" data-search="tanss.tickets.get(ticketid: number): promise&lt;getapiv1ticketsticketidresponse&gt; read the ticket identified by `ticketid` with all its aspects. getapiv1ticketsticketid get /api/v1/tickets/{ticketid}">
+<h4><code>tanss.tickets.get(ticketId: number): Promise&lt;GetApiV1TicketsTicketIdResponse&gt;</code></h4>
+<p>Read the ticket identified by `ticketId` with all its aspects.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/tickets/{ticketId}</code></span><span class="sdk">SDK: <code>getApiV1TicketsTicketId</code></span></div>
+</article>
+<article class="method" data-search="tanss.tickets.list(body: ticketslistbody = {}): promise&lt;putapiv1ticketsresponse&gt; list tickets using arbitrary filter, sort and pagination criteria
+(`ticketconfiguration`). putapiv1tickets put /api/v1/tickets">
+<h4><code>tanss.tickets.list(body: TicketsListBody = {}): Promise&lt;PutApiV1TicketsResponse&gt;</code></h4>
+<p>List tickets using arbitrary filter, sort and pagination criteria<br>(`TicketConfiguration`).</p>
+<div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/v1/tickets</code></span><span class="sdk">SDK: <code>putApiV1Tickets</code></span></div>
+</article>
+<article class="method" data-search="tanss.tickets.upload(ticketid: number, files: blob | file | ticketuploadfile | readonlyarray&lt;blob | file | ticketuploadfile&gt;, options: ticketuploadoptions = {}): promise&lt;postapiv1ticketsticketiduploadresponse&gt; upload one or more files into the ticket identified by `ticketid`.
+
+images (`jpg`, `jpeg`, `png`, `gif`) end up as ticket screenshots,
+`eml` / `msg` as ticket e-mails, everything else as ticket documents.
+
+the request succeeds as soon as it was processed — check
+`content.files[].status` to see whether each file was stored.
+
+```ts
+await tanss.tickets.upload(42, [
+  { file: pdf, description: 'invoice' },
+  screenshot,
+], { internal: true })
+``` postapiv1ticketsticketidupload post /api/v1/tickets/{ticketid}/upload">
+<h4><code>tanss.tickets.upload(ticketId: number, files: Blob | File | TicketUploadFile | ReadonlyArray&lt;Blob | File | TicketUploadFile&gt;, options: TicketUploadOptions = {}): Promise&lt;PostApiV1TicketsTicketIdUploadResponse&gt;</code></h4>
+<p>Upload one or more files into the ticket identified by `ticketId`.</p>
+<p>Images (`jpg`, `jpeg`, `png`, `gif`) end up as ticket screenshots,<br>`eml` / `msg` as ticket e-mails, everything else as ticket documents.</p>
+<p>The request succeeds as soon as it was processed — check<br>`content.files[].status` to see whether each file was stored.</p>
+<p>```ts<br>await tanss.tickets.upload(42, [<br>  { file: pdf, description: 'Invoice' },<br>  screenshot,<br>], { internal: true })<br>```</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/v1/tickets/{ticketId}/upload</code></span><span class="sdk">SDK: <code>postApiV1TicketsTicketIdUpload</code></span></div>
+</article>
+<article class="method" data-search="tanss.tickets.documents.list(ticketid: number): promise&lt;getapiv1ticketsticketiddocumentsresponse&gt; list all documents attached to the ticket identified by `ticketid`. getapiv1ticketsticketiddocuments get /api/v1/tickets/{ticketid}/documents">
+<h4><code>tanss.tickets.documents.list(ticketId: number): Promise&lt;GetApiV1TicketsTicketIdDocumentsResponse&gt;</code></h4>
+<p>List all documents attached to the ticket identified by `ticketId`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/tickets/{ticketId}/documents</code></span><span class="sdk">SDK: <code>getApiV1TicketsTicketIdDocuments</code></span></div>
+</article>
+<article class="method" data-search="tanss.tickets.documents.downloadlink(ticketid: number, documentid: number): promise&lt;getapiv1ticketsticketiddocumentsdocumentidresponse&gt; create a direct download link for a ticket document. the returned
+`content.url` can be used once within 15 minutes. getapiv1ticketsticketiddocumentsdocumentid get /api/v1/tickets/{ticketid}/documents/{documentid}">
+<h4><code>tanss.tickets.documents.downloadLink(ticketId: number, documentId: number): Promise&lt;GetApiV1TicketsTicketIdDocumentsDocumentIdResponse&gt;</code></h4>
+<p>Create a direct download link for a ticket document. The returned<br>`content.url` can be used once within 15 minutes.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/tickets/{ticketId}/documents/{documentId}</code></span><span class="sdk">SDK: <code>getApiV1TicketsTicketIdDocumentsDocumentId</code></span></div>
+</article>
+<article class="method" data-search="tanss.tickets.screenshots.list(ticketid: number): promise&lt;getapiv1ticketsticketidscreenshotsresponse&gt; list all images attached to the ticket identified by `ticketid`. getapiv1ticketsticketidscreenshots get /api/v1/tickets/{ticketid}/screenshots">
+<h4><code>tanss.tickets.screenshots.list(ticketId: number): Promise&lt;GetApiV1TicketsTicketIdScreenshotsResponse&gt;</code></h4>
+<p>List all images attached to the ticket identified by `ticketId`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/tickets/{ticketId}/screenshots</code></span><span class="sdk">SDK: <code>getApiV1TicketsTicketIdScreenshots</code></span></div>
+</article>
+<article class="method" data-search="tanss.tickets.screenshots.downloadlink(ticketid: number, imageid: number): promise&lt;getapiv1ticketsticketidscreenshotsimageidresponse&gt; create a direct download link for a ticket image. the returned
+`content.url` can be used once within 15 minutes. getapiv1ticketsticketidscreenshotsimageid get /api/v1/tickets/{ticketid}/screenshots/{imageid}">
+<h4><code>tanss.tickets.screenshots.downloadLink(ticketId: number, imageId: number): Promise&lt;GetApiV1TicketsTicketIdScreenshotsImageIdResponse&gt;</code></h4>
+<p>Create a direct download link for a ticket image. The returned<br>`content.url` can be used once within 15 minutes.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/tickets/{ticketId}/screenshots/{imageId}</code></span><span class="sdk">SDK: <code>getApiV1TicketsTicketIdScreenshotsImageId</code></span></div>
 </article>
 </details>
 <p id="empty" hidden>No methods match the current filter.</p>

@@ -40,7 +40,7 @@ const company = await erp.companies.get(42)
 erp.setToken(nextToken) // rotate without rebuilding`,
 		optionsNote:
 			'Isolated hey-api instance (no shared <code>client</code> singleton, so user tokens cannot leak into ERP requests).',
-		note: '<p><strong>Note:</strong> <code>/api/v1/...</code> routes that need a normal user session token (devices, employees, offer ERP selections) live on <code>createTanssClient</code> (<a href="./tanss-client.html">reference</a>).</p>',
+		note: '<p><strong>Note:</strong> <code>/api/v1/...</code> routes that need a normal user session token (devices, employees, tickets, tags, supports, offer ERP selections) live on <code>createTanssClient</code> (<a href="./tanss-client.html">reference</a>).</p>',
 		propertyByFactory: {
 			createAccountingTypesResource: 'accountingTypes',
 			createCatalogResource: 'catalog',
@@ -78,7 +78,11 @@ tanss.setToken(nextToken) // re-login without rebuilding`,
 		propertyByFactory: {
 			createDevicesResource: 'devices',
 			createEmployeesResource: 'employees',
+			createManufacturersResource: 'manufacturers',
 			createOffersResource: 'offers',
+			createSupportsResource: 'supports',
+			createTagsResource: 'tags',
+			createTicketsResource: 'tickets',
 		},
 	},
 ]

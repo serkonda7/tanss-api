@@ -6,7 +6,11 @@ import {
 } from './client'
 import { createDevicesResource, type DevicesResource } from './resources/devices'
 import { createEmployeesResource, type EmployeesResource } from './resources/employees'
+import { createManufacturersResource, type ManufacturersResource } from './resources/manufacturers'
 import { createOffersResource, type OffersResource } from './resources/offers'
+import { createSupportsResource, type SupportsResource } from './resources/supports'
+import { createTagsResource, type TagsResource } from './resources/tags'
+import { createTicketsResource, type TicketsResource } from './resources/tickets'
 
 export type { CreateTanssClientOptions } from './client'
 export { createTanssClientInstance, setTanssClientToken } from './client'
@@ -35,7 +39,11 @@ export { createTanssClientInstance, setTanssClientToken } from './client'
 export class TanssClient {
 	readonly devices: DevicesResource
 	readonly employees: EmployeesResource
+	readonly manufacturers: ManufacturersResource
 	readonly offers: OffersResource
+	readonly supports: SupportsResource
+	readonly tags: TagsResource
+	readonly tickets: TicketsResource
 
 	/**
 	 * The underlying isolated hey-api client. Useful for interceptors or
@@ -47,7 +55,11 @@ export class TanssClient {
 		this.instance = client
 		this.devices = createDevicesResource(client)
 		this.employees = createEmployeesResource(client)
+		this.manufacturers = createManufacturersResource(client)
 		this.offers = createOffersResource(client)
+		this.supports = createSupportsResource(client)
+		this.tags = createTagsResource(client)
+		this.tickets = createTicketsResource(client)
 	}
 
 	/**

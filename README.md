@@ -157,12 +157,18 @@ const tanss = createTanssClient({
 // GET + PUT /api/v1/pcs/{pcId}
 const pc = await tanss.devices.pcs.get(123)
 await tanss.devices.pcs.update(123, { ...pc.content, description: 'Updated' })
+
+// Create a ticket, attach files and fetch a one-time download link
+const { content: ticket } = await tanss.tickets.create({ companyId: 1, remitterId: 2, title: 'Printer broken' })
+const upload = await tanss.tickets.upload(ticket!.id!, [{ file: pdf, description: 'Report' }, screenshot])
+const docs = await tanss.tickets.documents.list(ticket!.id!)
+const link = await tanss.tickets.documents.downloadLink(ticket!.id!, docs.content![0]!.id!)
 ```
 
 Available resources: `devices` (`pcs`, `peripheries`, `components`),
 `employees` (incl. `settings`, `skills`, `template`, `avatars`, `departments`,
-`links`, `salutations`, `titles`)
-and `offers` (ERP selections).
+`links`, `salutations`, `titles`), `tickets` (incl. `documents`, `screenshots`),
+`tags`, `manufacturers`, `supports` and `offers` (ERP selections).
 
 Full method reference: [`docs/tanss-client.html`](./docs/tanss-client.html).
 
