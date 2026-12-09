@@ -1,6 +1,14 @@
 # Changelog
 ## Unreleased
 
+- **breaking:** all `TanssClient` / `TanssErpClient` methods now resolve to a [`better-result`](https://better-result.dev)
+  `Result` (exported type `TanssResult<T>`) instead of throwing: `Ok` with the response body, `Err` with a
+  `TanssApiError`. Replace `try/catch` with `result.isErr()` / `result.match(...)` / `Result.gen`. Network errors
+  (and calls made with `throwOnError` configured) also end up as `Err`; methods without a response body resolve to
+  `TanssResult<void>`
+- `TanssApiError` is now a `better-result` `TaggedError` (`_tag: 'TanssApiError'`) with an optional `cause`;
+  its constructor and `instanceof` checks are unchanged
+- new runtime dependency: `better-result`
 - `TanssClient.tickets`: `create`, `get`, `list`, `upload` (files with optional per-file descriptions and `internal`
   flag), plus `documents` / `screenshots` sub-resources with `list` and `downloadLink`
 - `TanssClient.tags`: `list`, `assign`

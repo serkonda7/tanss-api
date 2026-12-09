@@ -31,8 +31,8 @@ export { createErpClientInstance, setErpClientToken } from './client'
  *
  * Obtain an instance via `createErpClient({ baseUrl, token })`.
  *
- * All methods return the success body directly and throw a `TanssApiError`
- * on non-2xx responses — no `{ data, error }` union handling required.
+ * All methods resolve to a `TanssResult<T>` (a `better-result` `Result`)
+ * holding the success body or a `TanssApiError`; they never throw.
  *
  * ```ts
  * import { createErpClient } from 'tanss-api'
@@ -43,7 +43,8 @@ export { createErpClientInstance, setErpClientToken } from './client'
  * })
  *
  * const company = await erp.companies.get(42)
- * console.log(company.content)
+ * if (company.isOk()) console.log(company.value.content)
+ * else console.error(company.error.status, company.error.body)
  * ```
  */
 export class TanssErpClient {

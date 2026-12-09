@@ -21,8 +21,8 @@ export { createTanssClientInstance, setTanssClientToken } from './client'
  *
  * Obtain an instance via `createTanssClient({ baseUrl, token })`.
  *
- * All methods return the success body directly and throw a `TanssApiError`
- * on non-2xx responses — no `{ data, error }` union handling required.
+ * All methods resolve to a `TanssResult<T>` (a `better-result` `Result`)
+ * holding the success body or a `TanssApiError`; they never throw.
  *
  * ```ts
  * import { createTanssClient } from 'tanss-api'
@@ -33,7 +33,9 @@ export { createTanssClientInstance, setTanssClientToken } from './client'
  * })
  *
  * const pc = await tanss.devices.pcs.get(123)
- * await tanss.devices.pcs.update(123, { ...pc.content, description: 'Updated' })
+ * if (pc.isOk()) {
+ *   await tanss.devices.pcs.update(123, { ...pc.value.content, description: 'Updated' })
+ * }
  * ```
  */
 export class TanssClient {

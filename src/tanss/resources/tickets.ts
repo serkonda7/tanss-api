@@ -21,7 +21,7 @@ import type {
 	PutApiV1TicketsData,
 	PutApiV1TicketsResponse,
 } from '../../generated/types.gen'
-import { ensureData } from '../../shared/errors'
+import { type TanssResult, toResult } from '../../shared/result'
 import {
 	type TicketUploadInput,
 	type TicketUploadOptions,
@@ -62,9 +62,9 @@ export function createTicketsResource(client: Client) {
 		async create(
 			body: CreateTicketBody,
 			options: CreateTicketOptions = {},
-		): Promise<PostApiV1TicketsResponse> {
-			return ensureData(
-				await postApiV1Tickets({
+		): Promise<TanssResult<PostApiV1TicketsResponse>> {
+			return toResult(
+				postApiV1Tickets({
 					body,
 					query:
 						options.remitterCheck !== undefined
@@ -78,9 +78,9 @@ export function createTicketsResource(client: Client) {
 		/**
 		 * Read the ticket identified by `ticketId` with all its aspects.
 		 */
-		async get(ticketId: number): Promise<GetApiV1TicketsTicketIdResponse> {
-			return ensureData(
-				await getApiV1TicketsTicketId({ path: { ticketId }, client }),
+		async get(ticketId: number): Promise<TanssResult<GetApiV1TicketsTicketIdResponse>> {
+			return toResult(
+				getApiV1TicketsTicketId({ path: { ticketId }, client }),
 				'tanss.tickets.get',
 			)
 		},
@@ -88,8 +88,8 @@ export function createTicketsResource(client: Client) {
 		 * List tickets using arbitrary filter, sort and pagination criteria
 		 * (`TicketConfiguration`).
 		 */
-		async list(body: TicketsListBody = {}): Promise<PutApiV1TicketsResponse> {
-			return ensureData(await putApiV1Tickets({ body, client }), 'tanss.tickets.list')
+		async list(body: TicketsListBody = {}): Promise<TanssResult<PutApiV1TicketsResponse>> {
+			return toResult(putApiV1Tickets({ body, client }), 'tanss.tickets.list')
 		},
 		/**
 		 * Upload one or more files into the ticket identified by `ticketId`.
@@ -111,9 +111,9 @@ export function createTicketsResource(client: Client) {
 			ticketId: number,
 			files: TicketUploadInput,
 			options: TicketUploadOptions = {},
-		): Promise<PostApiV1TicketsTicketIdUploadResponse> {
-			return ensureData(
-				await postApiV1TicketsTicketIdUpload({
+		): Promise<TanssResult<PostApiV1TicketsTicketIdUploadResponse>> {
+			return toResult(
+				postApiV1TicketsTicketIdUpload({
 					path: { ticketId },
 					body: toTicketUploadBody(files, options),
 					client,
@@ -125,9 +125,11 @@ export function createTicketsResource(client: Client) {
 			/**
 			 * List all documents attached to the ticket identified by `ticketId`.
 			 */
-			async list(ticketId: number): Promise<GetApiV1TicketsTicketIdDocumentsResponse> {
-				return ensureData(
-					await getApiV1TicketsTicketIdDocuments({ path: { ticketId }, client }),
+			async list(
+				ticketId: number,
+			): Promise<TanssResult<GetApiV1TicketsTicketIdDocumentsResponse>> {
+				return toResult(
+					getApiV1TicketsTicketIdDocuments({ path: { ticketId }, client }),
 					'tanss.tickets.documents.list',
 				)
 			},
@@ -138,9 +140,9 @@ export function createTicketsResource(client: Client) {
 			async downloadLink(
 				ticketId: number,
 				documentId: number,
-			): Promise<GetApiV1TicketsTicketIdDocumentsDocumentIdResponse> {
-				return ensureData(
-					await getApiV1TicketsTicketIdDocumentsDocumentId({
+			): Promise<TanssResult<GetApiV1TicketsTicketIdDocumentsDocumentIdResponse>> {
+				return toResult(
+					getApiV1TicketsTicketIdDocumentsDocumentId({
 						path: { ticketId, documentId },
 						client,
 					}),
@@ -152,9 +154,11 @@ export function createTicketsResource(client: Client) {
 			/**
 			 * List all images attached to the ticket identified by `ticketId`.
 			 */
-			async list(ticketId: number): Promise<GetApiV1TicketsTicketIdScreenshotsResponse> {
-				return ensureData(
-					await getApiV1TicketsTicketIdScreenshots({ path: { ticketId }, client }),
+			async list(
+				ticketId: number,
+			): Promise<TanssResult<GetApiV1TicketsTicketIdScreenshotsResponse>> {
+				return toResult(
+					getApiV1TicketsTicketIdScreenshots({ path: { ticketId }, client }),
 					'tanss.tickets.screenshots.list',
 				)
 			},
@@ -165,9 +169,9 @@ export function createTicketsResource(client: Client) {
 			async downloadLink(
 				ticketId: number,
 				imageId: number,
-			): Promise<GetApiV1TicketsTicketIdScreenshotsImageIdResponse> {
-				return ensureData(
-					await getApiV1TicketsTicketIdScreenshotsImageId({
+			): Promise<TanssResult<GetApiV1TicketsTicketIdScreenshotsImageIdResponse>> {
+				return toResult(
+					getApiV1TicketsTicketIdScreenshotsImageId({
 						path: { ticketId, imageId },
 						client,
 					}),

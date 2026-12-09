@@ -13,7 +13,7 @@ import type {
 	PostApiErpV1AccountingtypesPricesResponse,
 	PostApiErpV1AccountingtypesResponse,
 } from '../../generated/types.gen'
-import { ensureData } from '../../shared/errors'
+import { type TanssResult, toResult } from '../../shared/result'
 
 export type CreateAccountingTypeBody = PostApiErpV1AccountingtypesData['body']
 export type CreateAccountingTypePriceBody = PostApiErpV1AccountingtypesPricesData['body']
@@ -26,18 +26,17 @@ export function createAccountingTypesResource(client: Client) {
 		/**
 		 * List the accounting types configured in TANSS.
 		 */
-		async list(): Promise<GetApiErpV1AccountingtypesResponse> {
-			return ensureData(
-				await getApiErpV1Accountingtypes({ client }),
-				'erp.accountingTypes.list',
-			)
+		async list(): Promise<TanssResult<GetApiErpV1AccountingtypesResponse>> {
+			return toResult(getApiErpV1Accountingtypes({ client }), 'erp.accountingTypes.list')
 		},
 		/**
 		 * Create a new accounting type (Leistungsart).
 		 */
-		async create(body: CreateAccountingTypeBody): Promise<PostApiErpV1AccountingtypesResponse> {
-			return ensureData(
-				await postApiErpV1Accountingtypes({ body, client }),
+		async create(
+			body: CreateAccountingTypeBody,
+		): Promise<TanssResult<PostApiErpV1AccountingtypesResponse>> {
+			return toResult(
+				postApiErpV1Accountingtypes({ body, client }),
 				'erp.accountingTypes.create',
 			)
 		},
@@ -45,9 +44,9 @@ export function createAccountingTypesResource(client: Client) {
 			/**
 			 * List the default (system-wide) accounting type prices.
 			 */
-			async list(): Promise<GetApiErpV1AccountingtypesPricesResponse> {
-				return ensureData(
-					await getApiErpV1AccountingtypesPrices({ client }),
+			async list(): Promise<TanssResult<GetApiErpV1AccountingtypesPricesResponse>> {
+				return toResult(
+					getApiErpV1AccountingtypesPrices({ client }),
 					'erp.accountingTypes.prices.list',
 				)
 			},
@@ -57,9 +56,9 @@ export function createAccountingTypesResource(client: Client) {
 			 */
 			async create(
 				body: CreateAccountingTypePriceBody,
-			): Promise<PostApiErpV1AccountingtypesPricesResponse> {
-				return ensureData(
-					await postApiErpV1AccountingtypesPrices({ body, client }),
+			): Promise<TanssResult<PostApiErpV1AccountingtypesPricesResponse>> {
+				return toResult(
+					postApiErpV1AccountingtypesPrices({ body, client }),
 					'erp.accountingTypes.prices.create',
 				)
 			},

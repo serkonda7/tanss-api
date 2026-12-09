@@ -39,7 +39,7 @@ import type {
 	PutApiV1PeripheriesPeripheryIdResponse,
 	PutApiV1PeripheriesResponse,
 } from '../../generated/types.gen'
-import { ensureData, ensureSuccess } from '../../shared/errors'
+import { type TanssResult, toResult, toVoidResult } from '../../shared/result'
 
 export type CreatePcBody = PostApiV1PcsData['body']
 export type UpdatePcBody = PutApiV1PcsPcIdData['body']
@@ -62,40 +62,43 @@ export function createDevicesResource(client: Client) {
 			/**
 			 * List pcs/servers matching the given filter configuration.
 			 */
-			async list(body: PcsListBody): Promise<PutApiV1PcsResponse> {
-				return ensureData(await putApiV1Pcs({ body, client }), 'tanss.devices.pcs.list')
+			async list(body: PcsListBody): Promise<TanssResult<PutApiV1PcsResponse>> {
+				return toResult(putApiV1Pcs({ body, client }), 'tanss.devices.pcs.list')
 			},
 			/**
 			 * Read the pc/server identified by `pcId`.
 			 */
-			async get(pcId: number): Promise<GetApiV1PcsPcIdResponse> {
-				return ensureData(
-					await getApiV1PcsPcId({ path: { pcId }, client }),
+			async get(pcId: number): Promise<TanssResult<GetApiV1PcsPcIdResponse>> {
+				return toResult(
+					getApiV1PcsPcId({ path: { pcId }, client }),
 					'tanss.devices.pcs.get',
 				)
 			},
 			/**
 			 * Create a pc/server, including attached ip addresses and guarantee.
 			 */
-			async create(body: CreatePcBody): Promise<PostApiV1PcsResponse> {
-				return ensureData(await postApiV1Pcs({ body, client }), 'tanss.devices.pcs.create')
+			async create(body: CreatePcBody): Promise<TanssResult<PostApiV1PcsResponse>> {
+				return toResult(postApiV1Pcs({ body, client }), 'tanss.devices.pcs.create')
 			},
 			/**
 			 * Update the pc/server identified by `pcId`, including attached ip
 			 * addresses and guarantee.
 			 */
-			async update(pcId: number, body: UpdatePcBody): Promise<PutApiV1PcsPcIdResponse> {
-				return ensureData(
-					await putApiV1PcsPcId({ path: { pcId }, body, client }),
+			async update(
+				pcId: number,
+				body: UpdatePcBody,
+			): Promise<TanssResult<PutApiV1PcsPcIdResponse>> {
+				return toResult(
+					putApiV1PcsPcId({ path: { pcId }, body, client }),
 					'tanss.devices.pcs.update',
 				)
 			},
 			/**
 			 * Delete the pc/server identified by `pcId`.
 			 */
-			async remove(pcId: number): Promise<void> {
-				ensureSuccess(
-					await deleteApiV1PcsPcId({ path: { pcId }, client }),
+			async remove(pcId: number): Promise<TanssResult<void>> {
+				return toVoidResult(
+					deleteApiV1PcsPcId({ path: { pcId }, client }),
 					'tanss.devices.pcs.remove',
 				)
 			},
@@ -104,27 +107,33 @@ export function createDevicesResource(client: Client) {
 			/**
 			 * List peripheries matching the given filter configuration.
 			 */
-			async list(body: PeripheriesListBody): Promise<PutApiV1PeripheriesResponse> {
-				return ensureData(
-					await putApiV1Peripheries({ body, client }),
+			async list(
+				body: PeripheriesListBody,
+			): Promise<TanssResult<PutApiV1PeripheriesResponse>> {
+				return toResult(
+					putApiV1Peripheries({ body, client }),
 					'tanss.devices.peripheries.list',
 				)
 			},
 			/**
 			 * Read the periphery identified by `peripheryId`.
 			 */
-			async get(peripheryId: number): Promise<GetApiV1PeripheriesPeripheryIdResponse> {
-				return ensureData(
-					await getApiV1PeripheriesPeripheryId({ path: { peripheryId }, client }),
+			async get(
+				peripheryId: number,
+			): Promise<TanssResult<GetApiV1PeripheriesPeripheryIdResponse>> {
+				return toResult(
+					getApiV1PeripheriesPeripheryId({ path: { peripheryId }, client }),
 					'tanss.devices.peripheries.get',
 				)
 			},
 			/**
 			 * Create a periphery, including attached ip addresses and guarantee.
 			 */
-			async create(body: CreatePeripheryBody): Promise<PostApiV1PeripheriesResponse> {
-				return ensureData(
-					await postApiV1Peripheries({ body, client }),
+			async create(
+				body: CreatePeripheryBody,
+			): Promise<TanssResult<PostApiV1PeripheriesResponse>> {
+				return toResult(
+					postApiV1Peripheries({ body, client }),
 					'tanss.devices.peripheries.create',
 				)
 			},
@@ -135,18 +144,18 @@ export function createDevicesResource(client: Client) {
 			async update(
 				peripheryId: number,
 				body: UpdatePeripheryBody,
-			): Promise<PutApiV1PeripheriesPeripheryIdResponse> {
-				return ensureData(
-					await putApiV1PeripheriesPeripheryId({ path: { peripheryId }, body, client }),
+			): Promise<TanssResult<PutApiV1PeripheriesPeripheryIdResponse>> {
+				return toResult(
+					putApiV1PeripheriesPeripheryId({ path: { peripheryId }, body, client }),
 					'tanss.devices.peripheries.update',
 				)
 			},
 			/**
 			 * Delete the periphery identified by `peripheryId`.
 			 */
-			async remove(peripheryId: number): Promise<void> {
-				ensureSuccess(
-					await deleteApiV1PeripheriesPeripheryId({ path: { peripheryId }, client }),
+			async remove(peripheryId: number): Promise<TanssResult<void>> {
+				return toVoidResult(
+					deleteApiV1PeripheriesPeripheryId({ path: { peripheryId }, client }),
 					'tanss.devices.peripheries.remove',
 				)
 			},
@@ -155,27 +164,31 @@ export function createDevicesResource(client: Client) {
 			/**
 			 * List components matching the given filter configuration.
 			 */
-			async list(body: ComponentsListBody): Promise<PutApiV1ComponentsResponse> {
-				return ensureData(
-					await putApiV1Components({ body, client }),
+			async list(body: ComponentsListBody): Promise<TanssResult<PutApiV1ComponentsResponse>> {
+				return toResult(
+					putApiV1Components({ body, client }),
 					'tanss.devices.components.list',
 				)
 			},
 			/**
 			 * Read the component identified by `componentId`.
 			 */
-			async get(componentId: number): Promise<GetApiV1ComponentsComponentIdResponse> {
-				return ensureData(
-					await getApiV1ComponentsComponentId({ path: { componentId }, client }),
+			async get(
+				componentId: number,
+			): Promise<TanssResult<GetApiV1ComponentsComponentIdResponse>> {
+				return toResult(
+					getApiV1ComponentsComponentId({ path: { componentId }, client }),
 					'tanss.devices.components.get',
 				)
 			},
 			/**
 			 * Create a new component.
 			 */
-			async create(body: CreateComponentBody): Promise<PostApiV1ComponentsResponse> {
-				return ensureData(
-					await postApiV1Components({ body, client }),
+			async create(
+				body: CreateComponentBody,
+			): Promise<TanssResult<PostApiV1ComponentsResponse>> {
+				return toResult(
+					postApiV1Components({ body, client }),
 					'tanss.devices.components.create',
 				)
 			},
@@ -185,18 +198,18 @@ export function createDevicesResource(client: Client) {
 			async update(
 				componentId: number,
 				body: UpdateComponentBody,
-			): Promise<PutApiV1ComponentsComponentIdResponse> {
-				return ensureData(
-					await putApiV1ComponentsComponentId({ path: { componentId }, body, client }),
+			): Promise<TanssResult<PutApiV1ComponentsComponentIdResponse>> {
+				return toResult(
+					putApiV1ComponentsComponentId({ path: { componentId }, body, client }),
 					'tanss.devices.components.update',
 				)
 			},
 			/**
 			 * Delete the component identified by `componentId`.
 			 */
-			async remove(componentId: number): Promise<void> {
-				ensureSuccess(
-					await deleteApiV1ComponentsComponentId({ path: { componentId }, client }),
+			async remove(componentId: number): Promise<TanssResult<void>> {
+				return toVoidResult(
+					deleteApiV1ComponentsComponentId({ path: { componentId }, client }),
 					'tanss.devices.components.remove',
 				)
 			},

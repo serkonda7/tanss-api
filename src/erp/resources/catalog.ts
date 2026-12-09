@@ -4,7 +4,7 @@ import type {
 	GetApiV1ErpProjectsResponse,
 	GetApiV1ErpStocksResponse,
 } from '../../generated/types.gen'
-import { ensureData } from '../../shared/errors'
+import { type TanssResult, toResult } from '../../shared/result'
 
 /**
  * ERP backend catalog (`/api/v1/erp/...`): projects and stocks resolved
@@ -16,14 +16,14 @@ export function createCatalogResource(client: Client) {
 		/**
 		 * List projects from the configured ERP backend.
 		 */
-		async projects(): Promise<GetApiV1ErpProjectsResponse> {
-			return ensureData(await getApiV1ErpProjects({ client }), 'erp.catalog.projects')
+		async projects(): Promise<TanssResult<GetApiV1ErpProjectsResponse>> {
+			return toResult(getApiV1ErpProjects({ client }), 'erp.catalog.projects')
 		},
 		/**
 		 * List stocks (warehouses/inventories) from the configured ERP backend.
 		 */
-		async stocks(): Promise<GetApiV1ErpStocksResponse> {
-			return ensureData(await getApiV1ErpStocks({ client }), 'erp.catalog.stocks')
+		async stocks(): Promise<TanssResult<GetApiV1ErpStocksResponse>> {
+			return toResult(getApiV1ErpStocks({ client }), 'erp.catalog.stocks')
 		},
 	}
 }

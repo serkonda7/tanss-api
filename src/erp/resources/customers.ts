@@ -11,7 +11,7 @@ import type {
 	PostApiErpV1CustomersData,
 	PostApiErpV1CustomersResponse,
 } from '../../generated/types.gen'
-import { ensureData } from '../../shared/errors'
+import { type TanssResult, toResult } from '../../shared/result'
 
 export type UpsertCustomersBody = PostApiErpV1CustomersData['body']
 export type InvoicesQuery = GetApiErpV1InvoicesData['query']
@@ -24,9 +24,9 @@ export function createCustomersResource(client: Client) {
 		/**
 		 * Read the full customer list through the legacy ERP backend bridge (`modified=-1`).
 		 */
-		async listAll(): Promise<GetApiErpV1CustomersResponse> {
-			return ensureData(
-				await getApiErpV1Customers({ client, query: { modified: -1 } as unknown as never }),
+		async listAll(): Promise<TanssResult<GetApiErpV1CustomersResponse>> {
+			return toResult(
+				getApiErpV1Customers({ client, query: { modified: -1 } as unknown as never }),
 				'erp.customers.listAll',
 			)
 		},
@@ -36,9 +36,9 @@ export function createCustomersResource(client: Client) {
 		 * Passes `modified` as a query parameter per the spec
 		 * (`GET /api/erp/v1/customers?modified=<unixTimestamp>`).
 		 */
-		async listModified(modified: number): Promise<GetApiErpV1CustomersResponse> {
-			return ensureData(
-				await getApiErpV1Customers({
+		async listModified(modified: number): Promise<TanssResult<GetApiErpV1CustomersResponse>> {
+			return toResult(
+				getApiErpV1Customers({
 					client,
 					query: { modified } as unknown as never,
 				}),
@@ -50,17 +50,16 @@ export function createCustomersResource(client: Client) {
 		 *
 		 * The endpoint takes a raw string body (no JSON wrapping).
 		 */
-		async upsert(body: UpsertCustomersBody): Promise<PostApiErpV1CustomersResponse> {
-			return ensureData(await postApiErpV1Customers({ body, client }), 'erp.customers.upsert')
+		async upsert(
+			body: UpsertCustomersBody,
+		): Promise<TanssResult<PostApiErpV1CustomersResponse>> {
+			return toResult(postApiErpV1Customers({ body, client }), 'erp.customers.upsert')
 		},
 		/**
 		 * Read invoices for the given customer from the legacy ERP backend.
 		 */
-		async invoices(query?: InvoicesQuery): Promise<GetApiErpV1InvoicesResponse> {
-			return ensureData(
-				await getApiErpV1Invoices({ query, client }),
-				'erp.customers.invoices',
-			)
+		async invoices(query?: InvoicesQuery): Promise<TanssResult<GetApiErpV1InvoicesResponse>> {
+			return toResult(getApiErpV1Invoices({ query, client }), 'erp.customers.invoices')
 		},
 	}
 }

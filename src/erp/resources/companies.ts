@@ -21,7 +21,7 @@ import type {
 	PutApiErpV1CompaniesIdData,
 	PutApiErpV1CompaniesIdResponse,
 } from '../../generated/types.gen'
-import { ensureData, ensureSuccess } from '../../shared/errors'
+import { type TanssResult, toResult, toVoidResult } from '../../shared/result'
 
 export type CreateCompanyBody = PostApiErpV1CompaniesData['body']
 export type UpdateCompanyBody = PutApiErpV1CompaniesIdData['body']
@@ -36,33 +36,33 @@ export function createCompaniesResource(client: Client) {
 		/**
 		 * Create a new company (customer) record from ERP master data.
 		 */
-		async create(body: CreateCompanyBody): Promise<PostApiErpV1CompaniesResponse> {
-			return ensureData(await postApiErpV1Companies({ body, client }), 'erp.companies.create')
+		async create(body: CreateCompanyBody): Promise<TanssResult<PostApiErpV1CompaniesResponse>> {
+			return toResult(postApiErpV1Companies({ body, client }), 'erp.companies.create')
 		},
 		/**
 		 * Read the company record identified by `id`.
 		 */
-		async get(id: number): Promise<GetApiErpV1CompaniesIdResponse> {
-			return ensureData(
-				await getApiErpV1CompaniesId({ path: { id }, client }),
-				'erp.companies.get',
-			)
+		async get(id: number): Promise<TanssResult<GetApiErpV1CompaniesIdResponse>> {
+			return toResult(getApiErpV1CompaniesId({ path: { id }, client }), 'erp.companies.get')
 		},
 		/**
 		 * Update the company identified by `id` with ERP master-data changes.
 		 */
-		async update(id: number, body: UpdateCompanyBody): Promise<PutApiErpV1CompaniesIdResponse> {
-			return ensureData(
-				await putApiErpV1CompaniesId({ path: { id }, body, client }),
+		async update(
+			id: number,
+			body: UpdateCompanyBody,
+		): Promise<TanssResult<PutApiErpV1CompaniesIdResponse>> {
+			return toResult(
+				putApiErpV1CompaniesId({ path: { id }, body, client }),
 				'erp.companies.update',
 			)
 		},
 		/**
 		 * Delete the company identified by `id` with its dependent data.
 		 */
-		async remove(id: number): Promise<void> {
-			ensureSuccess(
-				await deleteApiErpV1CompaniesId({ path: { id }, client }),
+		async remove(id: number): Promise<TanssResult<void>> {
+			return toVoidResult(
+				deleteApiErpV1CompaniesId({ path: { id }, client }),
 				'erp.companies.remove',
 			)
 		},
@@ -71,9 +71,9 @@ export function createCompaniesResource(client: Client) {
 		 */
 		async searchByDisplayId(
 			displayId: string,
-		): Promise<GetApiErpV1CompaniesSearchIdDisplayIdResponse> {
-			return ensureData(
-				await getApiErpV1CompaniesSearchIdDisplayId({ path: { displayId }, client }),
+		): Promise<TanssResult<GetApiErpV1CompaniesSearchIdDisplayIdResponse>> {
+			return toResult(
+				getApiErpV1CompaniesSearchIdDisplayId({ path: { displayId }, client }),
 				'erp.companies.searchByDisplayId',
 			)
 		},
@@ -83,18 +83,18 @@ export function createCompaniesResource(client: Client) {
 		 */
 		async employees(
 			query?: CompaniesEmployeesQuery,
-		): Promise<GetApiErpV1CompaniesEmployeesResponse> {
-			return ensureData(
-				await getApiErpV1CompaniesEmployees({ query, client }),
+		): Promise<TanssResult<GetApiErpV1CompaniesEmployeesResponse>> {
+			return toResult(
+				getApiErpV1CompaniesEmployees({ query, client }),
 				'erp.companies.employees',
 			)
 		},
 		/**
 		 * List the company departments (Abteilungen) configured in TANSS.
 		 */
-		async departments(): Promise<GetApiErpV1CompaniesDepartmentsResponse> {
-			return ensureData(
-				await getApiErpV1CompaniesDepartments({ client }),
+		async departments(): Promise<TanssResult<GetApiErpV1CompaniesDepartmentsResponse>> {
+			return toResult(
+				getApiErpV1CompaniesDepartments({ client }),
 				'erp.companies.departments',
 			)
 		},
@@ -102,9 +102,11 @@ export function createCompaniesResource(client: Client) {
 		 * Map of department lists keyed by employee ID for all active
 		 * employees of the own company.
 		 */
-		async employeesDepartments(): Promise<GetApiErpV1CompaniesEmployeesDepartmentsResponse> {
-			return ensureData(
-				await getApiErpV1CompaniesEmployeesDepartments({ client }),
+		async employeesDepartments(): Promise<
+			TanssResult<GetApiErpV1CompaniesEmployeesDepartmentsResponse>
+		> {
+			return toResult(
+				getApiErpV1CompaniesEmployeesDepartments({ client }),
 				'erp.companies.employeesDepartments',
 			)
 		},

@@ -107,7 +107,7 @@ import type {
 	PutApiV1EmployeesTitlesIdData,
 	PutApiV1EmployeesTitlesIdResponse,
 } from '../../generated/types.gen'
-import { ensureData, ensureSuccess } from '../../shared/errors'
+import { type TanssResult, toResult, toVoidResult } from '../../shared/result'
 
 export type CreateEmployeeBody = PostApiV1EmployeesData['body']
 export type UpdateEmployeeBody = PutApiV1EmployeesIdData['body']
@@ -137,26 +137,26 @@ export function createEmployeesResource(client: Client) {
 		 * Create a new employee (master data). Settings beyond the master data
 		 * are maintained via `settings`.
 		 */
-		async create(body: CreateEmployeeBody): Promise<PostApiV1EmployeesResponse> {
-			return ensureData(await postApiV1Employees({ body, client }), 'tanss.employees.create')
+		async create(body: CreateEmployeeBody): Promise<TanssResult<PostApiV1EmployeesResponse>> {
+			return toResult(postApiV1Employees({ body, client }), 'tanss.employees.create')
 		},
 		/**
 		 * Read the employee identified by `id`. The caller needs access to the
 		 * employee's company.
 		 */
-		async get(id: number): Promise<GetApiV1EmployeesIdResponse> {
-			return ensureData(
-				await getApiV1EmployeesId({ path: { id }, client }),
-				'tanss.employees.get',
-			)
+		async get(id: number): Promise<TanssResult<GetApiV1EmployeesIdResponse>> {
+			return toResult(getApiV1EmployeesId({ path: { id }, client }), 'tanss.employees.get')
 		},
 		/**
 		 * Update the employee identified by `id`. Field-level rights are honoured;
 		 * requires company access and `EMPLOYEE_ADMINISTRATION`.
 		 */
-		async update(id: number, body: UpdateEmployeeBody): Promise<PutApiV1EmployeesIdResponse> {
-			return ensureData(
-				await putApiV1EmployeesId({ path: { id }, body, client }),
+		async update(
+			id: number,
+			body: UpdateEmployeeBody,
+		): Promise<TanssResult<PutApiV1EmployeesIdResponse>> {
+			return toResult(
+				putApiV1EmployeesId({ path: { id }, body, client }),
 				'tanss.employees.update',
 			)
 		},
@@ -164,9 +164,9 @@ export function createEmployeesResource(client: Client) {
 		 * Delete the employee identified by `id`. Pass `moveEntitiesToEmployee`
 		 * to reassign the employee's entities to another employee.
 		 */
-		async remove(id: number, moveEntitiesToEmployee?: number): Promise<void> {
-			ensureSuccess(
-				await deleteApiV1EmployeesId({
+		async remove(id: number, moveEntitiesToEmployee?: number): Promise<TanssResult<void>> {
+			return toVoidResult(
+				deleteApiV1EmployeesId({
 					path: { id },
 					query:
 						moveEntitiesToEmployee !== undefined
@@ -180,27 +180,31 @@ export function createEmployeesResource(client: Client) {
 		/**
 		 * User license budget with respect to the employee identified by `id`.
 		 */
-		async licenseStatus(id: number): Promise<GetApiV1EmployeesIdLicenseStatusResponse> {
-			return ensureData(
-				await getApiV1EmployeesIdLicenseStatus({ path: { id }, client }),
+		async licenseStatus(
+			id: number,
+		): Promise<TanssResult<GetApiV1EmployeesIdLicenseStatusResponse>> {
+			return toResult(
+				getApiV1EmployeesIdLicenseStatus({ path: { id }, client }),
 				'tanss.employees.licenseStatus',
 			)
 		},
 		/**
 		 * Additional e-mail addresses of the employee identified by `id`.
 		 */
-		async additionalEmails(id: number): Promise<GetApiV1EmployeesIdAdditionalEmailsResponse> {
-			return ensureData(
-				await getApiV1EmployeesIdAdditionalEmails({ path: { id }, client }),
+		async additionalEmails(
+			id: number,
+		): Promise<TanssResult<GetApiV1EmployeesIdAdditionalEmailsResponse>> {
+			return toResult(
+				getApiV1EmployeesIdAdditionalEmails({ path: { id }, client }),
 				'tanss.employees.additionalEmails',
 			)
 		},
 		/**
 		 * Export the employee identified by `id` as vCard.
 		 */
-		async vcard(id: number): Promise<GetApiV1EmployeesIdVcardResponse> {
-			return ensureData(
-				await getApiV1EmployeesIdVcard({ path: { id }, client }),
+		async vcard(id: number): Promise<TanssResult<GetApiV1EmployeesIdVcardResponse>> {
+			return toResult(
+				getApiV1EmployeesIdVcard({ path: { id }, client }),
 				'tanss.employees.vcard',
 			)
 		},
@@ -213,9 +217,9 @@ export function createEmployeesResource(client: Client) {
 			id: number,
 			body: EmployeePropertiesBody,
 			property?: string,
-		): Promise<PostApiV1EmployeesIdPropertiesResponse> {
-			return ensureData(
-				await postApiV1EmployeesIdProperties({
+		): Promise<TanssResult<PostApiV1EmployeesIdPropertiesResponse>> {
+			return toResult(
+				postApiV1EmployeesIdProperties({
 					path: { id },
 					body,
 					query: property !== undefined ? { property } : undefined,
@@ -230,9 +234,9 @@ export function createEmployeesResource(client: Client) {
 		 */
 		async technicians(
 			freelancerCompanyId?: number,
-		): Promise<GetApiV1EmployeesTechniciansResponse> {
-			return ensureData(
-				await getApiV1EmployeesTechnicians({
+		): Promise<TanssResult<GetApiV1EmployeesTechniciansResponse>> {
+			return toResult(
+				getApiV1EmployeesTechnicians({
 					query: freelancerCompanyId !== undefined ? { freelancerCompanyId } : undefined,
 					client,
 				}),
@@ -245,9 +249,9 @@ export function createEmployeesResource(client: Client) {
 		 */
 		async birthdays(
 			body: EmployeeBirthdaysBody = {},
-		): Promise<PutApiV1EmployeesBirthdaysResponse> {
-			return ensureData(
-				await putApiV1EmployeesBirthdays({ body, client }),
+		): Promise<TanssResult<PutApiV1EmployeesBirthdaysResponse>> {
+			return toResult(
+				putApiV1EmployeesBirthdays({ body, client }),
 				'tanss.employees.birthdays',
 			)
 		},
@@ -255,11 +259,8 @@ export function createEmployeesResource(client: Client) {
 		 * Session state of the logged-in user: employee record, user type, own
 		 * company, rights, company access, API version and unseen events.
 		 */
-		async ownState(): Promise<GetApiV1EmployeesOwnStateResponse> {
-			return ensureData(
-				await getApiV1EmployeesOwnState({ client }),
-				'tanss.employees.ownState',
-			)
+		async ownState(): Promise<TanssResult<GetApiV1EmployeesOwnStateResponse>> {
+			return toResult(getApiV1EmployeesOwnState({ client }), 'tanss.employees.ownState')
 		},
 		/**
 		 * Whether `companyId` marked the technician `employeeId` as "not wanted",
@@ -268,9 +269,11 @@ export function createEmployeesResource(client: Client) {
 		async notWantedTechnicianAndVacationInfo(
 			employeeId: number,
 			companyId: number,
-		): Promise<GetApiV1EmployeesNotWantedTechnicianAndVacationInfosEmployeeIdCompanyIdResponse> {
-			return ensureData(
-				await getApiV1EmployeesNotWantedTechnicianAndVacationInfosEmployeeIdCompanyId({
+		): Promise<
+			TanssResult<GetApiV1EmployeesNotWantedTechnicianAndVacationInfosEmployeeIdCompanyIdResponse>
+		> {
+			return toResult(
+				getApiV1EmployeesNotWantedTechnicianAndVacationInfosEmployeeIdCompanyId({
 					path: { employeeId, companyId },
 					client,
 				}),
@@ -281,9 +284,9 @@ export function createEmployeesResource(client: Client) {
 		 * Delete the reachability (availability window) entry identified by
 		 * `reachabilityId`.
 		 */
-		async removeReachability(reachabilityId: number): Promise<void> {
-			ensureSuccess(
-				await deleteApiV1EmployeesIdReachability({
+		async removeReachability(reachabilityId: number): Promise<TanssResult<void>> {
+			return toVoidResult(
+				deleteApiV1EmployeesIdReachability({
 					path: { id: String(reachabilityId) },
 					client,
 				}),
@@ -294,9 +297,9 @@ export function createEmployeesResource(client: Client) {
 			/**
 			 * Values of all settings aspects the caller may read.
 			 */
-			async get(id: number): Promise<GetApiV1EmployeesIdSettingsResponse> {
-				return ensureData(
-					await getApiV1EmployeesIdSettings({ path: { id }, client }),
+			async get(id: number): Promise<TanssResult<GetApiV1EmployeesIdSettingsResponse>> {
+				return toResult(
+					getApiV1EmployeesIdSettings({ path: { id }, client }),
 					'tanss.employees.settings.get',
 				)
 			},
@@ -307,9 +310,9 @@ export function createEmployeesResource(client: Client) {
 			async update(
 				id: number,
 				body: UpdateEmployeeSettingsBody,
-			): Promise<PutApiV1EmployeesIdSettingsResponse> {
-				return ensureData(
-					await putApiV1EmployeesIdSettings({ path: { id }, body, client }),
+			): Promise<TanssResult<PutApiV1EmployeesIdSettingsResponse>> {
+				return toResult(
+					putApiV1EmployeesIdSettings({ path: { id }, body, client }),
 					'tanss.employees.settings.update',
 				)
 			},
@@ -317,18 +320,20 @@ export function createEmployeesResource(client: Client) {
 			 * Which aspects the caller may read / write and which are locked by an
 			 * employee template.
 			 */
-			async meta(id: number): Promise<GetApiV1EmployeesIdSettingsMetaResponse> {
-				return ensureData(
-					await getApiV1EmployeesIdSettingsMeta({ path: { id }, client }),
+			async meta(id: number): Promise<TanssResult<GetApiV1EmployeesIdSettingsMetaResponse>> {
+				return toResult(
+					getApiV1EmployeesIdSettingsMeta({ path: { id }, client }),
 					'tanss.employees.settings.meta',
 				)
 			},
 			/**
 			 * Select options and helper data per settings aspect.
 			 */
-			async properties(id: number): Promise<GetApiV1EmployeesIdSettingsPropertiesResponse> {
-				return ensureData(
-					await getApiV1EmployeesIdSettingsProperties({ path: { id }, client }),
+			async properties(
+				id: number,
+			): Promise<TanssResult<GetApiV1EmployeesIdSettingsPropertiesResponse>> {
+				return toResult(
+					getApiV1EmployeesIdSettingsProperties({ path: { id }, client }),
 					'tanss.employees.settings.properties',
 				)
 			},
@@ -337,9 +342,9 @@ export function createEmployeesResource(client: Client) {
 			/**
 			 * Skills (with level) of the technician identified by `id`.
 			 */
-			async get(id: number): Promise<GetApiV1EmployeesIdSkillsResponse> {
-				return ensureData(
-					await getApiV1EmployeesIdSkills({ path: { id }, client }),
+			async get(id: number): Promise<TanssResult<GetApiV1EmployeesIdSkillsResponse>> {
+				return toResult(
+					getApiV1EmployeesIdSkills({ path: { id }, client }),
 					'tanss.employees.skills.get',
 				)
 			},
@@ -350,9 +355,9 @@ export function createEmployeesResource(client: Client) {
 			async update(
 				id: number,
 				body: UpdateEmployeeSkillsBody,
-			): Promise<PutApiV1EmployeesIdSkillsResponse> {
-				return ensureData(
-					await putApiV1EmployeesIdSkills({ path: { id }, body, client }),
+			): Promise<TanssResult<PutApiV1EmployeesIdSkillsResponse>> {
+				return toResult(
+					putApiV1EmployeesIdSkills({ path: { id }, body, client }),
 					'tanss.employees.skills.update',
 				)
 			},
@@ -362,9 +367,9 @@ export function createEmployeesResource(client: Client) {
 			 */
 			async suggestStatus(
 				id: number,
-			): Promise<GetApiV1EmployeesIdSkillsSuggestStatusResponse> {
-				return ensureData(
-					await getApiV1EmployeesIdSkillsSuggestStatus({ path: { id }, client }),
+			): Promise<TanssResult<GetApiV1EmployeesIdSkillsSuggestStatusResponse>> {
+				return toResult(
+					getApiV1EmployeesIdSkillsSuggestStatus({ path: { id }, client }),
 					'tanss.employees.skills.suggestStatus',
 				)
 			},
@@ -377,9 +382,9 @@ export function createEmployeesResource(client: Client) {
 			async suggest(
 				id: number,
 				fresh?: boolean,
-			): Promise<PostApiV1EmployeesIdSkillsSuggestResponse> {
-				return ensureData(
-					await postApiV1EmployeesIdSkillsSuggest({
+			): Promise<TanssResult<PostApiV1EmployeesIdSkillsSuggestResponse>> {
+				return toResult(
+					postApiV1EmployeesIdSkillsSuggest({
 						path: { id },
 						query: fresh !== undefined ? { fresh } : undefined,
 						client,
@@ -393,9 +398,9 @@ export function createEmployeesResource(client: Client) {
 			async applySuggestions(
 				id: number,
 				body: ApplySkillSuggestionsBody,
-			): Promise<PostApiV1EmployeesIdSkillsSuggestApplyResponse> {
-				return ensureData(
-					await postApiV1EmployeesIdSkillsSuggestApply({ path: { id }, body, client }),
+			): Promise<TanssResult<PostApiV1EmployeesIdSkillsSuggestApplyResponse>> {
+				return toResult(
+					postApiV1EmployeesIdSkillsSuggestApply({ path: { id }, body, client }),
 					'tanss.employees.skills.applySuggestions',
 				)
 			},
@@ -404,9 +409,9 @@ export function createEmployeesResource(client: Client) {
 			/**
 			 * Employee template assigned to the employee identified by `id`.
 			 */
-			async get(id: number): Promise<GetApiV1EmployeesIdTemplateResponse> {
-				return ensureData(
-					await getApiV1EmployeesIdTemplate({ path: { id }, client }),
+			async get(id: number): Promise<TanssResult<GetApiV1EmployeesIdTemplateResponse>> {
+				return toResult(
+					getApiV1EmployeesIdTemplate({ path: { id }, client }),
 					'tanss.employees.template.get',
 				)
 			},
@@ -416,18 +421,18 @@ export function createEmployeesResource(client: Client) {
 			async assign(
 				id: number,
 				body: AssignEmployeeTemplateBody,
-			): Promise<PutApiV1EmployeesIdTemplateResponse> {
-				return ensureData(
-					await putApiV1EmployeesIdTemplate({ path: { id }, body, client }),
+			): Promise<TanssResult<PutApiV1EmployeesIdTemplateResponse>> {
+				return toResult(
+					putApiV1EmployeesIdTemplate({ path: { id }, body, client }),
 					'tanss.employees.template.assign',
 				)
 			},
 			/**
 			 * Remove the employee template assignment.
 			 */
-			async remove(id: number): Promise<void> {
-				ensureSuccess(
-					await deleteApiV1EmployeesIdTemplate({ path: { id }, client }),
+			async remove(id: number): Promise<TanssResult<void>> {
+				return toVoidResult(
+					deleteApiV1EmployeesIdTemplate({ path: { id }, client }),
 					'tanss.employees.template.remove',
 				)
 			},
@@ -436,9 +441,11 @@ export function createEmployeesResource(client: Client) {
 			/**
 			 * Avatar records for the given employees.
 			 */
-			async list(employeeIds: number[]): Promise<GetApiV1EmployeesAvatarsResponse> {
-				return ensureData(
-					await getApiV1EmployeesAvatars({
+			async list(
+				employeeIds: number[],
+			): Promise<TanssResult<GetApiV1EmployeesAvatarsResponse>> {
+				return toResult(
+					getApiV1EmployeesAvatars({
 						query: { employeeIds: employeeIds.join(',') },
 						client,
 					}),
@@ -448,9 +455,9 @@ export function createEmployeesResource(client: Client) {
 			/**
 			 * Avatar record (base64 payload) of the employee identified by `id`.
 			 */
-			async get(id: number): Promise<GetApiV1EmployeesIdAvatarResponse> {
-				return ensureData(
-					await getApiV1EmployeesIdAvatar({ path: { id }, client }),
+			async get(id: number): Promise<TanssResult<GetApiV1EmployeesIdAvatarResponse>> {
+				return toResult(
+					getApiV1EmployeesIdAvatar({ path: { id }, client }),
 					'tanss.employees.avatars.get',
 				)
 			},
@@ -461,9 +468,9 @@ export function createEmployeesResource(client: Client) {
 			async upload(
 				id: number,
 				avatar: Blob | File,
-			): Promise<PostApiV1EmployeesIdAvatarResponse> {
-				return ensureData(
-					await postApiV1EmployeesIdAvatar({ path: { id }, body: { avatar }, client }),
+			): Promise<TanssResult<PostApiV1EmployeesIdAvatarResponse>> {
+				return toResult(
+					postApiV1EmployeesIdAvatar({ path: { id }, body: { avatar }, client }),
 					'tanss.employees.avatars.upload',
 				)
 			},
@@ -471,9 +478,9 @@ export function createEmployeesResource(client: Client) {
 			 * Delete the avatar image. TANSS only allows this for the logged-in
 			 * user's own id.
 			 */
-			async remove(id: number): Promise<void> {
-				ensureSuccess(
-					await deleteApiV1EmployeesIdAvatar({ path: { id }, client }),
+			async remove(id: number): Promise<TanssResult<void>> {
+				return toVoidResult(
+					deleteApiV1EmployeesIdAvatar({ path: { id }, client }),
 					'tanss.employees.avatars.remove',
 				)
 			},
@@ -482,18 +489,18 @@ export function createEmployeesResource(client: Client) {
 			/**
 			 * List all departments of the own company.
 			 */
-			async list(): Promise<GetApiV1EmployeesDepartmentsResponse> {
-				return ensureData(
-					await getApiV1EmployeesDepartments({ client }),
+			async list(): Promise<TanssResult<GetApiV1EmployeesDepartmentsResponse>> {
+				return toResult(
+					getApiV1EmployeesDepartments({ client }),
 					'tanss.employees.departments.list',
 				)
 			},
 			/**
 			 * Read the department identified by `id`.
 			 */
-			async get(id: number): Promise<GetApiV1EmployeesDepartmentsIdResponse> {
-				return ensureData(
-					await getApiV1EmployeesDepartmentsId({ path: { id: String(id) }, client }),
+			async get(id: number): Promise<TanssResult<GetApiV1EmployeesDepartmentsIdResponse>> {
+				return toResult(
+					getApiV1EmployeesDepartmentsId({ path: { id: String(id) }, client }),
 					'tanss.employees.departments.get',
 				)
 			},
@@ -502,9 +509,9 @@ export function createEmployeesResource(client: Client) {
 			 */
 			async create(
 				body: CreateEmployeeDepartmentBody,
-			): Promise<PostApiV1EmployeesDepartmentsResponse> {
-				return ensureData(
-					await postApiV1EmployeesDepartments({ body, client }),
+			): Promise<TanssResult<PostApiV1EmployeesDepartmentsResponse>> {
+				return toResult(
+					postApiV1EmployeesDepartments({ body, client }),
 					'tanss.employees.departments.create',
 				)
 			},
@@ -514,9 +521,9 @@ export function createEmployeesResource(client: Client) {
 			async update(
 				id: number,
 				body: UpdateEmployeeDepartmentBody,
-			): Promise<PutApiV1EmployeesDepartmentsIdResponse> {
-				return ensureData(
-					await putApiV1EmployeesDepartmentsId({
+			): Promise<TanssResult<PutApiV1EmployeesDepartmentsIdResponse>> {
+				return toResult(
+					putApiV1EmployeesDepartmentsId({
 						path: { id: String(id) },
 						body,
 						client,
@@ -527,9 +534,9 @@ export function createEmployeesResource(client: Client) {
 			/**
 			 * Delete the department identified by `id`.
 			 */
-			async remove(id: number): Promise<void> {
-				ensureSuccess(
-					await deleteApiV1EmployeesDepartmentsId({ path: { id: String(id) }, client }),
+			async remove(id: number): Promise<TanssResult<void>> {
+				return toVoidResult(
+					deleteApiV1EmployeesDepartmentsId({ path: { id: String(id) }, client }),
 					'tanss.employees.departments.remove',
 				)
 			},
@@ -538,18 +545,17 @@ export function createEmployeesResource(client: Client) {
 			/**
 			 * List the logged-in user's quick-links (bookmarks).
 			 */
-			async list(): Promise<GetApiV1EmployeesLinksResponse> {
-				return ensureData(
-					await getApiV1EmployeesLinks({ client }),
-					'tanss.employees.links.list',
-				)
+			async list(): Promise<TanssResult<GetApiV1EmployeesLinksResponse>> {
+				return toResult(getApiV1EmployeesLinks({ client }), 'tanss.employees.links.list')
 			},
 			/**
 			 * Create a quick-link for the logged-in user.
 			 */
-			async create(body: CreateEmployeeLinkBody): Promise<PostApiV1EmployeesLinksResponse> {
-				return ensureData(
-					await postApiV1EmployeesLinks({ body, client }),
+			async create(
+				body: CreateEmployeeLinkBody,
+			): Promise<TanssResult<PostApiV1EmployeesLinksResponse>> {
+				return toResult(
+					postApiV1EmployeesLinks({ body, client }),
 					'tanss.employees.links.create',
 				)
 			},
@@ -559,18 +565,18 @@ export function createEmployeesResource(client: Client) {
 			async update(
 				id: number,
 				body: UpdateEmployeeLinkBody,
-			): Promise<PutApiV1EmployeesLinksIdResponse> {
-				return ensureData(
-					await putApiV1EmployeesLinksId({ path: { id }, body, client }),
+			): Promise<TanssResult<PutApiV1EmployeesLinksIdResponse>> {
+				return toResult(
+					putApiV1EmployeesLinksId({ path: { id }, body, client }),
 					'tanss.employees.links.update',
 				)
 			},
 			/**
 			 * Delete the quick-link identified by `id`.
 			 */
-			async remove(id: number): Promise<void> {
-				ensureSuccess(
-					await deleteApiV1EmployeesLinksId({ path: { id }, client }),
+			async remove(id: number): Promise<TanssResult<void>> {
+				return toVoidResult(
+					deleteApiV1EmployeesLinksId({ path: { id }, client }),
 					'tanss.employees.links.remove',
 				)
 			},
@@ -579,18 +585,18 @@ export function createEmployeesResource(client: Client) {
 			/**
 			 * List all salutations.
 			 */
-			async list(): Promise<GetApiV1EmployeesSalutationsResponse> {
-				return ensureData(
-					await getApiV1EmployeesSalutations({ client }),
+			async list(): Promise<TanssResult<GetApiV1EmployeesSalutationsResponse>> {
+				return toResult(
+					getApiV1EmployeesSalutations({ client }),
 					'tanss.employees.salutations.list',
 				)
 			},
 			/**
 			 * Read the salutation identified by `id`.
 			 */
-			async get(id: number): Promise<GetApiV1EmployeesSalutationsIdResponse> {
-				return ensureData(
-					await getApiV1EmployeesSalutationsId({ path: { id: String(id) }, client }),
+			async get(id: number): Promise<TanssResult<GetApiV1EmployeesSalutationsIdResponse>> {
+				return toResult(
+					getApiV1EmployeesSalutationsId({ path: { id: String(id) }, client }),
 					'tanss.employees.salutations.get',
 				)
 			},
@@ -599,9 +605,9 @@ export function createEmployeesResource(client: Client) {
 			 */
 			async create(
 				body: CreateSalutationBody,
-			): Promise<PostApiV1EmployeesSalutationsResponse> {
-				return ensureData(
-					await postApiV1EmployeesSalutations({ body, client }),
+			): Promise<TanssResult<PostApiV1EmployeesSalutationsResponse>> {
+				return toResult(
+					postApiV1EmployeesSalutations({ body, client }),
 					'tanss.employees.salutations.create',
 				)
 			},
@@ -611,9 +617,9 @@ export function createEmployeesResource(client: Client) {
 			async update(
 				id: number,
 				body: UpdateSalutationBody,
-			): Promise<PutApiV1EmployeesSalutationsIdResponse> {
-				return ensureData(
-					await putApiV1EmployeesSalutationsId({
+			): Promise<TanssResult<PutApiV1EmployeesSalutationsIdResponse>> {
+				return toResult(
+					putApiV1EmployeesSalutationsId({
 						path: { id: String(id) },
 						body,
 						client,
@@ -624,9 +630,9 @@ export function createEmployeesResource(client: Client) {
 			/**
 			 * Delete the salutation identified by `id`.
 			 */
-			async remove(id: number): Promise<void> {
-				ensureSuccess(
-					await deleteApiV1EmployeesSalutationsId({ path: { id: String(id) }, client }),
+			async remove(id: number): Promise<TanssResult<void>> {
+				return toVoidResult(
+					deleteApiV1EmployeesSalutationsId({ path: { id: String(id) }, client }),
 					'tanss.employees.salutations.remove',
 				)
 			},
@@ -635,27 +641,26 @@ export function createEmployeesResource(client: Client) {
 			/**
 			 * List all employee titles.
 			 */
-			async list(): Promise<GetApiV1EmployeesTitlesResponse> {
-				return ensureData(
-					await getApiV1EmployeesTitles({ client }),
-					'tanss.employees.titles.list',
-				)
+			async list(): Promise<TanssResult<GetApiV1EmployeesTitlesResponse>> {
+				return toResult(getApiV1EmployeesTitles({ client }), 'tanss.employees.titles.list')
 			},
 			/**
 			 * Read the employee title identified by `id`.
 			 */
-			async get(id: number): Promise<GetApiV1EmployeesTitlesIdResponse> {
-				return ensureData(
-					await getApiV1EmployeesTitlesId({ path: { id: String(id) }, client }),
+			async get(id: number): Promise<TanssResult<GetApiV1EmployeesTitlesIdResponse>> {
+				return toResult(
+					getApiV1EmployeesTitlesId({ path: { id: String(id) }, client }),
 					'tanss.employees.titles.get',
 				)
 			},
 			/**
 			 * Create an employee title.
 			 */
-			async create(body: CreateEmployeeTitleBody): Promise<PostApiV1EmployeesTitlesResponse> {
-				return ensureData(
-					await postApiV1EmployeesTitles({ body, client }),
+			async create(
+				body: CreateEmployeeTitleBody,
+			): Promise<TanssResult<PostApiV1EmployeesTitlesResponse>> {
+				return toResult(
+					postApiV1EmployeesTitles({ body, client }),
 					'tanss.employees.titles.create',
 				)
 			},
@@ -665,18 +670,18 @@ export function createEmployeesResource(client: Client) {
 			async update(
 				id: number,
 				body: UpdateEmployeeTitleBody,
-			): Promise<PutApiV1EmployeesTitlesIdResponse> {
-				return ensureData(
-					await putApiV1EmployeesTitlesId({ path: { id: String(id) }, body, client }),
+			): Promise<TanssResult<PutApiV1EmployeesTitlesIdResponse>> {
+				return toResult(
+					putApiV1EmployeesTitlesId({ path: { id: String(id) }, body, client }),
 					'tanss.employees.titles.update',
 				)
 			},
 			/**
 			 * Delete the employee title identified by `id`.
 			 */
-			async remove(id: number): Promise<void> {
-				ensureSuccess(
-					await deleteApiV1EmployeesTitlesId({ path: { id: String(id) }, client }),
+			async remove(id: number): Promise<TanssResult<void>> {
+				return toVoidResult(
+					deleteApiV1EmployeesTitlesId({ path: { id: String(id) }, client }),
 					'tanss.employees.titles.remove',
 				)
 			},

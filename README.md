@@ -73,8 +73,10 @@ await putApiV1TicketsTicketId({
 ## 🏭 ERP integrations
 For the `/api/erp/v1/...` and `/api/v1/erp/...` endpoints, use the namespaced
 ERP client instead of the raw generated functions. It groups all 40+ ERP
-operations into resources (`companies`, `employees`, `tickets`, ...), returns
-response bodies directly, and throws a `TanssApiError` on non-2xx responses.
+operations into resources (`companies`, `employees`, `tickets`, ...) and never
+throws: every method resolves to a [`better-result`](https://better-result.dev)
+`Result` (exported as `TanssResult<T>`) holding either the response body or a
+`TanssApiError`.
 
 > Requires a dedicated API token bound to an external API role of `ERP`,
 > `CENTRON`, or `SYSTEMHAUS_ONE` — a normal user login token will NOT work.
@@ -96,36 +98,46 @@ Rotate the token later with `erp.setToken(nextToken)`.
 
 ### Make requests
 ```ts
-import { createErpClient, TanssApiError } from 'tanss-api'
+import { createErpClient } from 'tanss-api'
 
 const erp = createErpClient({
   baseUrl: 'https://tanssserver.example.com',
   token: process.env.TANSS_ERP_TOKEN!,
 })
 
-try {
-  // GET /api/erp/v1/companies/{id}
-  const company = await erp.companies.get(42)
-  console.log(company.content)
+// GET /api/erp/v1/companies/{id}
+const company = await erp.companies.get(42)
 
-  // Find a customer by its external ERP customer number
-  const matches = await erp.companies.searchByDisplayId('C-10042')
+if (company.isErr()) {
+  // TanssApiError: message, status?, body, request?, response?
+  console.error(company.error.message, company.error.status, company.error.body)
+} else {
+  console.log(company.value.content)
+}
 
+// Other ways to consume a result
+const matches = await erp.companies.searchByDisplayId('C-10042')
+const list = matches.unwrapOr({ content: [] }) // fallback on error
+const count = matches.match({ ok: (m) => m.content?.length ?? 0, err: () => 0 })
+```
+
+Chain several calls with `Result.gen` from `better-result`; the first error
+short-circuits and becomes the result:
+
+```ts
+import { Result } from 'better-result'
+
+const ticket = await Result.gen(async function* () {
   // Map ticket states/types before creating tickets via the sync
-  const statuses = await erp.tickets.statuses()
-  const types = await erp.tickets.types()
+  const statuses = yield* Result.await(erp.tickets.statuses())
+  const types = yield* Result.await(erp.tickets.types())
 
   // POST /api/erp/v1/tickets
-  const ticket = await erp.tickets.create({
-    // ... TicketSaveWritable fields
-  })
-} catch (error) {
-  if (error instanceof TanssApiError) {
-    console.error(error.message, error.status, error.body)
-  } else {
-    throw error
-  }
-}
+  const created = yield* Result.await(erp.tickets.create({
+    // ... TicketSaveWritable fields, using statuses / types
+  }))
+  return Result.ok(created.content)
+})
 ```
 
 Available resources: `companies`, `employees`, `departments`, `categories`,
@@ -138,10 +150,11 @@ Full method reference (regenerated via `bun run docs`): [`docs/erp-client.html`]
 ## 🖥️ User-token client
 `/api/v1/...` routes that authenticate with a normal user session token are
 grouped in a separate client, so ERP and user tokens never share an instance.
-It behaves like the ERP client: response bodies are returned directly and
-non-2xx responses throw a `TanssApiError`.
+It behaves like the ERP client: every method resolves to a
+`TanssResult<T>` with the response body or a `TanssApiError`, and never throws.
 
 ```ts
+import { Result } from 'better-result'
 import { createTanssClient, postApiV1Login } from 'tanss-api'
 
 const { data } = await postApiV1Login({
@@ -156,13 +169,19 @@ const tanss = createTanssClient({
 
 // GET + PUT /api/v1/pcs/{pcId}
 const pc = await tanss.devices.pcs.get(123)
-await tanss.devices.pcs.update(123, { ...pc.content, description: 'Updated' })
+if (pc.isOk()) {
+  await tanss.devices.pcs.update(123, { ...pc.value.content, description: 'Updated' })
+}
 
 // Create a ticket, attach files and fetch a one-time download link
-const { content: ticket } = await tanss.tickets.create({ companyId: 1, remitterId: 2, title: 'Printer broken' })
-const upload = await tanss.tickets.upload(ticket!.id!, [{ file: pdf, description: 'Report' }, screenshot])
-const docs = await tanss.tickets.documents.list(ticket!.id!)
-const link = await tanss.tickets.documents.downloadLink(ticket!.id!, docs.content![0]!.id!)
+const link = await Result.gen(async function* () {
+  const { content: ticket } = yield* Result.await(
+    tanss.tickets.create({ companyId: 1, remitterId: 2, title: 'Printer broken' }),
+  )
+  yield* Result.await(tanss.tickets.upload(ticket!.id!, [{ file: pdf, description: 'Report' }, screenshot]))
+  const docs = yield* Result.await(tanss.tickets.documents.list(ticket!.id!))
+  return tanss.tickets.documents.downloadLink(ticket!.id!, docs.content![0]!.id!)
+})
 ```
 
 Available resources: `devices` (`pcs`, `peripheries`, `components`),

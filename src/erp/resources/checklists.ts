@@ -8,7 +8,7 @@ import type {
 	GetApiErpV1ChecklistsResponse,
 	PostApiErpV1ChecklistsAssignmentLinkTypeIdLinkIdChecklistIdResponse,
 } from '../../generated/types.gen'
-import { ensureData } from '../../shared/errors'
+import { type TanssResult, toResult } from '../../shared/result'
 
 export type ChecklistsQuery = GetApiErpV1ChecklistsData['query']
 
@@ -26,18 +26,20 @@ export function createChecklistsResource(client: Client) {
 		/**
 		 * List checklists, optionally filtered by company and/or department.
 		 */
-		async list(query?: ChecklistsQuery): Promise<GetApiErpV1ChecklistsResponse> {
-			return ensureData(await getApiErpV1Checklists({ query, client }), 'erp.checklists.list')
+		async list(query?: ChecklistsQuery): Promise<TanssResult<GetApiErpV1ChecklistsResponse>> {
+			return toResult(getApiErpV1Checklists({ query, client }), 'erp.checklists.list')
 		},
 		/**
 		 * Assign a checklist to a ticket (`linkTypeId: 11`).
 		 */
 		async assign(
 			args: AssignChecklistArgs,
-		): Promise<PostApiErpV1ChecklistsAssignmentLinkTypeIdLinkIdChecklistIdResponse> {
+		): Promise<
+			TanssResult<PostApiErpV1ChecklistsAssignmentLinkTypeIdLinkIdChecklistIdResponse>
+		> {
 			const { linkTypeId, linkId, checklistId } = args
-			return ensureData(
-				await postApiErpV1ChecklistsAssignmentLinkTypeIdLinkIdChecklistId({
+			return toResult(
+				postApiErpV1ChecklistsAssignmentLinkTypeIdLinkIdChecklistId({
 					path: { linkTypeId, linkId, checklistId },
 					client,
 				}),

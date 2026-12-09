@@ -37,6 +37,8 @@ const erp = createErpClient({
 })
 
 const company = await erp.companies.get(42)
+if (company.isOk()) console.log(company.value.content)
+else console.error(company.error.status, company.error.body)
 erp.setToken(nextToken) // rotate without rebuilding`,
 		optionsNote:
 			'Isolated hey-api instance (no shared <code>client</code> singleton, so user tokens cannot leak into ERP requests).',
@@ -70,7 +72,9 @@ const tanss = createTanssClient({
 })
 
 const pc = await tanss.devices.pcs.get(123)
-await tanss.devices.pcs.update(123, { ...pc.content, description: 'Updated' })
+if (pc.isOk()) {
+  await tanss.devices.pcs.update(123, { ...pc.value.content, description: 'Updated' })
+}
 tanss.setToken(nextToken) // re-login without rebuilding`,
 		optionsNote:
 			'Isolated hey-api instance (no shared <code>client</code> singleton, so ERP tokens cannot leak into user requests).',
@@ -158,7 +162,7 @@ function parseResourceFile(target: DocTarget, file: string): Resource[] {
 		// Tempered doc content (cannot cross `*/`) so a factory-level JSDoc
 		// never merges into the first method's doc.
 		const re =
-			/\/\*\*((?:[^*]|\*(?!\/))*)\*\/\s*async (\w+)\(([\s\S]*?)\)(?::\s*Promise<([^>]+)>)?\s*\{/g
+			/\/\*\*((?:[^*]|\*(?!\/))*)\*\/\s*async (\w+)\(([\s\S]*?)\)(?::\s*Promise<\s*TanssResult<([^>]+)>\s*>)?\s*\{/g
 		for (const m of span.matchAll(re)) {
 			const mIndex = m.index ?? 0
 			const [, rawDoc, name, rawParams, rawRet] = m
@@ -185,11 +189,11 @@ function parseResourceFile(target: DocTarget, file: string): Resource[] {
 				}
 			}
 			const body = span.slice(bodyOpen, bodyEnd)
-			const sdkCall = body.match(/await (\w+)\(/)
+			const sdkCall = body.match(/to(?:Void)?Result\(\s*(\w+)\(/)
 			const sdkFn = sdkCall ? sdkCall[1] : null
 			const nested = nestedBlocks.find((b) => methodStart > b.start && methodStart < b.end)
 			const fullName = nested ? `${nested.prefix}.${name}` : name
-			const signature = `${fullName}(${params}): Promise<${ret}>`
+			const signature = `${fullName}(${params}): Promise<TanssResult<${ret}>>`
 			methods.push({ name: fullName, signature, doc: cleanDoc(rawDoc), sdkFn })
 		}
 		return {
@@ -344,7 +348,7 @@ code { font-family: ui-monospace, monospace; }
 <body>
 <header class="top">
 <h1>${target.title} (<code>${target.factoryFn}</code>)</h1>
-<p class="sub">${resources.length} resources, ${totalMethods} methods. All methods return the success body directly and throw <code>TanssApiError</code> on non-2xx. Regenerate with <code>bun run docs</code>.</p>
+<p class="sub">${resources.length} resources, ${totalMethods} methods. All methods resolve to a <code>TanssResult&lt;T&gt;</code> (<code>better-result</code> <code>Result</code>) with the success body or a <code>TanssApiError</code>; they never throw. Regenerate with <code>bun run docs</code>.</p>
 <div class="controls">
 <input id="q" type="search" placeholder="${target.placeholder}" autocomplete="off">
 <button type="button" id="expand">Expand all</button>
@@ -369,7 +373,7 @@ ${nav}</nav></aside>
 ${escapeHtml(optionsBlock)}
 }</code></pre>
 <h2 id="errors">TanssApiError</h2>
-<p>Thrown on any non-2xx response. Fields: <code>message</code>, <code>status?</code>, <code>body</code>, <code>request?</code>, <code>response?</code>. Catch with <code>error instanceof TanssApiError</code>.</p>
+<p>Error branch of every <code>TanssResult</code>: returned (never thrown) on any non-2xx response or failed request. A <code>better-result</code> <code>TaggedError</code> with <code>_tag: 'TanssApiError'</code>. Fields: <code>message</code>, <code>status?</code> (unset for network errors), <code>body</code>, <code>request?</code>, <code>response?</code>, <code>cause?</code>. Check with <code>result.isErr()</code>, then read <code>result.error</code>; chain calls with <code>Result.gen</code>.</p>
 ${target.note}
 <h2 id="resources">Resources</h2>
 ${sections}

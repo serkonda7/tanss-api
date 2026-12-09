@@ -5,7 +5,7 @@ import type {
 	PostApiV1TagsAssignmentData,
 	PostApiV1TagsAssignmentResponse,
 } from '../../generated/types.gen'
-import { ensureData } from '../../shared/errors'
+import { type TanssResult, toResult } from '../../shared/result'
 
 export type TagAssignmentBody = PostApiV1TagsAssignmentData['body']
 
@@ -18,15 +18,17 @@ export function createTagsResource(client: Client) {
 		/**
 		 * List all tags.
 		 */
-		async list(): Promise<GetApiV1TagsResponse> {
-			return ensureData(await getApiV1Tags({ client }), 'tanss.tags.list')
+		async list(): Promise<TanssResult<GetApiV1TagsResponse>> {
+			return toResult(getApiV1Tags({ client }), 'tanss.tags.list')
 		},
 		/**
 		 * Assign the tag `tagId` to the entity identified by `linkTypeId` /
 		 * `linkId`. The caller needs access to that entity.
 		 */
-		async assign(body: TagAssignmentBody): Promise<PostApiV1TagsAssignmentResponse> {
-			return ensureData(await postApiV1TagsAssignment({ body, client }), 'tanss.tags.assign')
+		async assign(
+			body: TagAssignmentBody,
+		): Promise<TanssResult<PostApiV1TagsAssignmentResponse>> {
+			return toResult(postApiV1TagsAssignment({ body, client }), 'tanss.tags.assign')
 		},
 	}
 }

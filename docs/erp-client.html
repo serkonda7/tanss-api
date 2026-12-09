@@ -54,7 +54,7 @@ code { font-family: ui-monospace, monospace; }
 <body>
 <header class="top">
 <h1>ERP client (<code>createErpClient</code>)</h1>
-<p class="sub">10 resources, 40 methods. All methods return the success body directly and throw <code>TanssApiError</code> on non-2xx. Regenerate with <code>bun run docs</code>.</p>
+<p class="sub">10 resources, 40 methods. All methods resolve to a <code>TanssResult&lt;T&gt;</code> (<code>better-result</code> <code>Result</code>) with the success body or a <code>TanssApiError</code>; they never throw. Regenerate with <code>bun run docs</code>.</p>
 <div class="controls">
 <input id="q" type="search" placeholder="Filter methods, e.g. companies, upload, POST /api/erp/v1/..." autocomplete="off">
 <button type="button" id="expand">Expand all</button>
@@ -89,6 +89,8 @@ const erp = createErpClient({
 })
 
 const company = await erp.companies.get(42)
+if (company.isOk()) console.log(company.value.content)
+else console.error(company.error.status, company.error.body)
 erp.setToken(nextToken) // rotate without rebuilding</code></pre>
 <h2 id="options">createErpClient(options)</h2>
 <p>Isolated hey-api instance (no shared <code>client</code> singleton, so user tokens cannot leak into ERP requests).</p>
@@ -116,30 +118,30 @@ erp.setToken(nextToken) // rotate without rebuilding</code></pre>
 	config?: Omit&lt;Config, 'baseUrl' | 'auth' | 'fetch'&gt;
 }</code></pre>
 <h2 id="errors">TanssApiError</h2>
-<p>Thrown on any non-2xx response. Fields: <code>message</code>, <code>status?</code>, <code>body</code>, <code>request?</code>, <code>response?</code>. Catch with <code>error instanceof TanssApiError</code>.</p>
+<p>Error branch of every <code>TanssResult</code>: returned (never thrown) on any non-2xx response or failed request. A <code>better-result</code> <code>TaggedError</code> with <code>_tag: 'TanssApiError'</code>. Fields: <code>message</code>, <code>status?</code> (unset for network errors), <code>body</code>, <code>request?</code>, <code>response?</code>, <code>cause?</code>. Check with <code>result.isErr()</code>, then read <code>result.error</code>; chain calls with <code>Result.gen</code>.</p>
 <p><strong>Note:</strong> <code>/api/v1/...</code> routes that need a normal user session token (devices, employees, tickets, tags, supports, offer ERP selections) live on <code>createTanssClient</code> (<a href="./tanss-client.html">reference</a>).</p>
 <h2 id="resources">Resources</h2>
 <details class="resource" id="erp-accountingTypes" open>
 <summary><code>erp.accountingTypes</code><span class="count">4 methods</span><span class="src">src/erp/resources/accountingTypes.ts</span></summary>
 <p>Accounting types (Leistungsarten) and their default prices.</p>
-<article class="method" data-search="erp.accountingtypes.list(): promise&lt;getapierpv1accountingtypesresponse&gt; list the accounting types configured in tanss. getapierpv1accountingtypes get /api/erp/v1/accountingtypes">
-<h4><code>erp.accountingTypes.list(): Promise&lt;GetApiErpV1AccountingtypesResponse&gt;</code></h4>
+<article class="method" data-search="erp.accountingtypes.list(): promise&lt;tanssresult&lt;getapierpv1accountingtypesresponse&gt;&gt; list the accounting types configured in tanss. getapierpv1accountingtypes get /api/erp/v1/accountingtypes">
+<h4><code>erp.accountingTypes.list(): Promise&lt;TanssResult&lt;GetApiErpV1AccountingtypesResponse&gt;&gt;</code></h4>
 <p>List the accounting types configured in TANSS.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/accountingtypes</code></span><span class="sdk">SDK: <code>getApiErpV1Accountingtypes</code></span></div>
 </article>
-<article class="method" data-search="erp.accountingtypes.create(body: createaccountingtypebody): promise&lt;postapierpv1accountingtypesresponse&gt; create a new accounting type (leistungsart). postapierpv1accountingtypes post /api/erp/v1/accountingtypes">
-<h4><code>erp.accountingTypes.create(body: CreateAccountingTypeBody): Promise&lt;PostApiErpV1AccountingtypesResponse&gt;</code></h4>
+<article class="method" data-search="erp.accountingtypes.create(body: createaccountingtypebody): promise&lt;tanssresult&lt;postapierpv1accountingtypesresponse&gt;&gt; create a new accounting type (leistungsart). postapierpv1accountingtypes post /api/erp/v1/accountingtypes">
+<h4><code>erp.accountingTypes.create(body: CreateAccountingTypeBody): Promise&lt;TanssResult&lt;PostApiErpV1AccountingtypesResponse&gt;&gt;</code></h4>
 <p>Create a new accounting type (Leistungsart).</p>
 <div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/erp/v1/accountingtypes</code></span><span class="sdk">SDK: <code>postApiErpV1Accountingtypes</code></span></div>
 </article>
-<article class="method" data-search="erp.accountingtypes.prices.list(): promise&lt;getapierpv1accountingtypespricesresponse&gt; list the default (system-wide) accounting type prices. getapierpv1accountingtypesprices get /api/erp/v1/accountingtypes/prices">
-<h4><code>erp.accountingTypes.prices.list(): Promise&lt;GetApiErpV1AccountingtypesPricesResponse&gt;</code></h4>
+<article class="method" data-search="erp.accountingtypes.prices.list(): promise&lt;tanssresult&lt;getapierpv1accountingtypespricesresponse&gt;&gt; list the default (system-wide) accounting type prices. getapierpv1accountingtypesprices get /api/erp/v1/accountingtypes/prices">
+<h4><code>erp.accountingTypes.prices.list(): Promise&lt;TanssResult&lt;GetApiErpV1AccountingtypesPricesResponse&gt;&gt;</code></h4>
 <p>List the default (system-wide) accounting type prices.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/accountingtypes/prices</code></span><span class="sdk">SDK: <code>getApiErpV1AccountingtypesPrices</code></span></div>
 </article>
-<article class="method" data-search="erp.accountingtypes.prices.create(body: createaccountingtypepricebody): promise&lt;postapierpv1accountingtypespricesresponse&gt; save a new default price entry for an accounting type,
+<article class="method" data-search="erp.accountingtypes.prices.create(body: createaccountingtypepricebody): promise&lt;tanssresult&lt;postapierpv1accountingtypespricesresponse&gt;&gt; save a new default price entry for an accounting type,
 optionally scoped to a linked entity. postapierpv1accountingtypesprices post /api/erp/v1/accountingtypes/prices">
-<h4><code>erp.accountingTypes.prices.create(body: CreateAccountingTypePriceBody): Promise&lt;PostApiErpV1AccountingtypesPricesResponse&gt;</code></h4>
+<h4><code>erp.accountingTypes.prices.create(body: CreateAccountingTypePriceBody): Promise&lt;TanssResult&lt;PostApiErpV1AccountingtypesPricesResponse&gt;&gt;</code></h4>
 <p>Save a new default price entry for an accounting type,<br>optionally scoped to a linked entity.</p>
 <div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/erp/v1/accountingtypes/prices</code></span><span class="sdk">SDK: <code>postApiErpV1AccountingtypesPrices</code></span></div>
 </article>
@@ -147,13 +149,13 @@ optionally scoped to a linked entity. postapierpv1accountingtypesprices post /ap
 <details class="resource" id="erp-catalog" open>
 <summary><code>erp.catalog</code><span class="count">2 methods</span><span class="src">src/erp/resources/catalog.ts</span></summary>
 <p>ERP backend catalog (`/api/v1/erp/...`): projects and stocks resolved<br>through the factory-configured ERP service. Returns an empty list when no<br>ERP service is configured.</p>
-<article class="method" data-search="erp.catalog.projects(): promise&lt;getapiv1erpprojectsresponse&gt; list projects from the configured erp backend. getapiv1erpprojects get /api/v1/erp/projects">
-<h4><code>erp.catalog.projects(): Promise&lt;GetApiV1ErpProjectsResponse&gt;</code></h4>
+<article class="method" data-search="erp.catalog.projects(): promise&lt;tanssresult&lt;getapiv1erpprojectsresponse&gt;&gt; list projects from the configured erp backend. getapiv1erpprojects get /api/v1/erp/projects">
+<h4><code>erp.catalog.projects(): Promise&lt;TanssResult&lt;GetApiV1ErpProjectsResponse&gt;&gt;</code></h4>
 <p>List projects from the configured ERP backend.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/erp/projects</code></span><span class="sdk">SDK: <code>getApiV1ErpProjects</code></span></div>
 </article>
-<article class="method" data-search="erp.catalog.stocks(): promise&lt;getapiv1erpstocksresponse&gt; list stocks (warehouses/inventories) from the configured erp backend. getapiv1erpstocks get /api/v1/erp/stocks">
-<h4><code>erp.catalog.stocks(): Promise&lt;GetApiV1ErpStocksResponse&gt;</code></h4>
+<article class="method" data-search="erp.catalog.stocks(): promise&lt;tanssresult&lt;getapiv1erpstocksresponse&gt;&gt; list stocks (warehouses/inventories) from the configured erp backend. getapiv1erpstocks get /api/v1/erp/stocks">
+<h4><code>erp.catalog.stocks(): Promise&lt;TanssResult&lt;GetApiV1ErpStocksResponse&gt;&gt;</code></h4>
 <p>List stocks (warehouses/inventories) from the configured ERP backend.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/v1/erp/stocks</code></span><span class="sdk">SDK: <code>getApiV1ErpStocks</code></span></div>
 </article>
@@ -161,28 +163,28 @@ optionally scoped to a linked entity. postapierpv1accountingtypesprices post /ap
 <details class="resource" id="erp-categories" open>
 <summary><code>erp.categories</code><span class="count">5 methods</span><span class="src">src/erp/resources/categories.ts</span></summary>
 <p>Company classifications: categories (Firmen-Kategorien) each grouping<br>company types (Firmen-Typen).</p>
-<article class="method" data-search="erp.categories.list(): promise&lt;getapierpv1companycategoriesresponse&gt; list all company categories with their associated company types. getapierpv1companycategories get /api/erp/v1/companycategories">
-<h4><code>erp.categories.list(): Promise&lt;GetApiErpV1CompanyCategoriesResponse&gt;</code></h4>
+<article class="method" data-search="erp.categories.list(): promise&lt;tanssresult&lt;getapierpv1companycategoriesresponse&gt;&gt; list all company categories with their associated company types. getapierpv1companycategories get /api/erp/v1/companycategories">
+<h4><code>erp.categories.list(): Promise&lt;TanssResult&lt;GetApiErpV1CompanyCategoriesResponse&gt;&gt;</code></h4>
 <p>List all company categories with their associated company types.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/companyCategories</code></span><span class="sdk">SDK: <code>getApiErpV1CompanyCategories</code></span></div>
 </article>
-<article class="method" data-search="erp.categories.get(categoryid: number): promise&lt;getapierpv1companycategoriescategoryidresponse&gt; read the single company category identified by `categoryid`. getapierpv1companycategoriescategoryid get /api/erp/v1/companycategories/{categoryid}">
-<h4><code>erp.categories.get(categoryId: number): Promise&lt;GetApiErpV1CompanyCategoriesCategoryIdResponse&gt;</code></h4>
+<article class="method" data-search="erp.categories.get(categoryid: number): promise&lt;tanssresult&lt;getapierpv1companycategoriescategoryidresponse&gt;&gt; read the single company category identified by `categoryid`. getapierpv1companycategoriescategoryid get /api/erp/v1/companycategories/{categoryid}">
+<h4><code>erp.categories.get(categoryId: number): Promise&lt;TanssResult&lt;GetApiErpV1CompanyCategoriesCategoryIdResponse&gt;&gt;</code></h4>
 <p>Read the single company category identified by `categoryId`.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/companyCategories/{categoryId}</code></span><span class="sdk">SDK: <code>getApiErpV1CompanyCategoriesCategoryId</code></span></div>
 </article>
-<article class="method" data-search="erp.categories.create(categoryid: string, body: createcompanycategorybody): promise&lt;postapierpv1companycategoriescategoryidresponse&gt; create a new company category. postapierpv1companycategoriescategoryid post /api/erp/v1/companycategories/{categoryid}">
-<h4><code>erp.categories.create(categoryId: string, body: CreateCompanyCategoryBody): Promise&lt;PostApiErpV1CompanyCategoriesCategoryIdResponse&gt;</code></h4>
+<article class="method" data-search="erp.categories.create(categoryid: string, body: createcompanycategorybody): promise&lt;tanssresult&lt;postapierpv1companycategoriescategoryidresponse&gt;&gt; create a new company category. postapierpv1companycategoriescategoryid post /api/erp/v1/companycategories/{categoryid}">
+<h4><code>erp.categories.create(categoryId: string, body: CreateCompanyCategoryBody): Promise&lt;TanssResult&lt;PostApiErpV1CompanyCategoriesCategoryIdResponse&gt;&gt;</code></h4>
 <p>Create a new company category.</p>
 <div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/erp/v1/companyCategories/{categoryId}</code></span><span class="sdk">SDK: <code>postApiErpV1CompanyCategoriesCategoryId</code></span></div>
 </article>
-<article class="method" data-search="erp.categories.update(categoryid: number, body: updatecompanycategorybody): promise&lt;putapierpv1companycategoriescategoryidresponse&gt; update the company category identified by `categoryid`. putapierpv1companycategoriescategoryid put /api/erp/v1/companycategories/{categoryid}">
-<h4><code>erp.categories.update(categoryId: number, body: UpdateCompanyCategoryBody): Promise&lt;PutApiErpV1CompanyCategoriesCategoryIdResponse&gt;</code></h4>
+<article class="method" data-search="erp.categories.update(categoryid: number, body: updatecompanycategorybody): promise&lt;tanssresult&lt;putapierpv1companycategoriescategoryidresponse&gt;&gt; update the company category identified by `categoryid`. putapierpv1companycategoriescategoryid put /api/erp/v1/companycategories/{categoryid}">
+<h4><code>erp.categories.update(categoryId: number, body: UpdateCompanyCategoryBody): Promise&lt;TanssResult&lt;PutApiErpV1CompanyCategoriesCategoryIdResponse&gt;&gt;</code></h4>
 <p>Update the company category identified by `categoryId`.</p>
 <div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/erp/v1/companyCategories/{categoryId}</code></span><span class="sdk">SDK: <code>putApiErpV1CompanyCategoriesCategoryId</code></span></div>
 </article>
-<article class="method" data-search="erp.categories.remove(categoryid: number): promise&lt;void&gt; delete the company category identified by `categoryid`. deleteapierpv1companycategoriescategoryid delete /api/erp/v1/companycategories/{categoryid}">
-<h4><code>erp.categories.remove(categoryId: number): Promise&lt;void&gt;</code></h4>
+<article class="method" data-search="erp.categories.remove(categoryid: number): promise&lt;tanssresult&lt;void&gt;&gt; delete the company category identified by `categoryid`. deleteapierpv1companycategoriescategoryid delete /api/erp/v1/companycategories/{categoryid}">
+<h4><code>erp.categories.remove(categoryId: number): Promise&lt;TanssResult&lt;void&gt;&gt;</code></h4>
 <p>Delete the company category identified by `categoryId`.</p>
 <div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/erp/v1/companyCategories/{categoryId}</code></span><span class="sdk">SDK: <code>deleteApiErpV1CompanyCategoriesCategoryId</code></span></div>
 </article>
@@ -190,28 +192,28 @@ optionally scoped to a linked entity. postapierpv1accountingtypesprices post /ap
 <details class="resource" id="erp-types" open>
 <summary><code>erp.types</code><span class="count">5 methods</span><span class="src">src/erp/resources/categories.ts</span></summary>
 <p>Company types (Firmen-Typen) belonging to a category.</p>
-<article class="method" data-search="erp.types.list(): promise&lt;getapierpv1typesresponse&gt; list all company types configured in tanss. getapierpv1types get /api/erp/v1/types">
-<h4><code>erp.types.list(): Promise&lt;GetApiErpV1TypesResponse&gt;</code></h4>
+<article class="method" data-search="erp.types.list(): promise&lt;tanssresult&lt;getapierpv1typesresponse&gt;&gt; list all company types configured in tanss. getapierpv1types get /api/erp/v1/types">
+<h4><code>erp.types.list(): Promise&lt;TanssResult&lt;GetApiErpV1TypesResponse&gt;&gt;</code></h4>
 <p>List all company types configured in TANSS.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/types</code></span><span class="sdk">SDK: <code>getApiErpV1Types</code></span></div>
 </article>
-<article class="method" data-search="erp.types.get(typeid: number): promise&lt;getapierpv1typestypeidresponse&gt; read the single company type identified by `typeid`. getapierpv1typestypeid get /api/erp/v1/types/{typeid}">
-<h4><code>erp.types.get(typeId: number): Promise&lt;GetApiErpV1TypesTypeIdResponse&gt;</code></h4>
+<article class="method" data-search="erp.types.get(typeid: number): promise&lt;tanssresult&lt;getapierpv1typestypeidresponse&gt;&gt; read the single company type identified by `typeid`. getapierpv1typestypeid get /api/erp/v1/types/{typeid}">
+<h4><code>erp.types.get(typeId: number): Promise&lt;TanssResult&lt;GetApiErpV1TypesTypeIdResponse&gt;&gt;</code></h4>
 <p>Read the single company type identified by `typeId`.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/types/{typeId}</code></span><span class="sdk">SDK: <code>getApiErpV1TypesTypeId</code></span></div>
 </article>
-<article class="method" data-search="erp.types.create(body: createcompanytypebody): promise&lt;postapierpv1typesresponse&gt; create a new company type and assign it to a category. postapierpv1types post /api/erp/v1/types">
-<h4><code>erp.types.create(body: CreateCompanyTypeBody): Promise&lt;PostApiErpV1TypesResponse&gt;</code></h4>
+<article class="method" data-search="erp.types.create(body: createcompanytypebody): promise&lt;tanssresult&lt;postapierpv1typesresponse&gt;&gt; create a new company type and assign it to a category. postapierpv1types post /api/erp/v1/types">
+<h4><code>erp.types.create(body: CreateCompanyTypeBody): Promise&lt;TanssResult&lt;PostApiErpV1TypesResponse&gt;&gt;</code></h4>
 <p>Create a new company type and assign it to a category.</p>
 <div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/erp/v1/types</code></span><span class="sdk">SDK: <code>postApiErpV1Types</code></span></div>
 </article>
-<article class="method" data-search="erp.types.update(typeid: number, body: updatecompanytypebody): promise&lt;putapierpv1typestypeidresponse&gt; update the company type identified by `typeid`. putapierpv1typestypeid put /api/erp/v1/types/{typeid}">
-<h4><code>erp.types.update(typeId: number, body: UpdateCompanyTypeBody): Promise&lt;PutApiErpV1TypesTypeIdResponse&gt;</code></h4>
+<article class="method" data-search="erp.types.update(typeid: number, body: updatecompanytypebody): promise&lt;tanssresult&lt;putapierpv1typestypeidresponse&gt;&gt; update the company type identified by `typeid`. putapierpv1typestypeid put /api/erp/v1/types/{typeid}">
+<h4><code>erp.types.update(typeId: number, body: UpdateCompanyTypeBody): Promise&lt;TanssResult&lt;PutApiErpV1TypesTypeIdResponse&gt;&gt;</code></h4>
 <p>Update the company type identified by `typeId`.</p>
 <div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/erp/v1/types/{typeId}</code></span><span class="sdk">SDK: <code>putApiErpV1TypesTypeId</code></span></div>
 </article>
-<article class="method" data-search="erp.types.remove(typeid: number): promise&lt;void&gt; delete the company type identified by `typeid`. deleteapierpv1typestypeid delete /api/erp/v1/types/{typeid}">
-<h4><code>erp.types.remove(typeId: number): Promise&lt;void&gt;</code></h4>
+<article class="method" data-search="erp.types.remove(typeid: number): promise&lt;tanssresult&lt;void&gt;&gt; delete the company type identified by `typeid`. deleteapierpv1typestypeid delete /api/erp/v1/types/{typeid}">
+<h4><code>erp.types.remove(typeId: number): Promise&lt;TanssResult&lt;void&gt;&gt;</code></h4>
 <p>Delete the company type identified by `typeId`.</p>
 <div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/erp/v1/types/{typeId}</code></span><span class="sdk">SDK: <code>deleteApiErpV1TypesTypeId</code></span></div>
 </article>
@@ -219,13 +221,13 @@ optionally scoped to a linked entity. postapierpv1accountingtypesprices post /ap
 <details class="resource" id="erp-checklists" open>
 <summary><code>erp.checklists</code><span class="count">2 methods</span><span class="src">src/erp/resources/checklists.ts</span></summary>
 <p>Checklists: pick a checklist and assign it to a ticket (or other entity).</p>
-<article class="method" data-search="erp.checklists.list(query?: checklistsquery): promise&lt;getapierpv1checklistsresponse&gt; list checklists, optionally filtered by company and/or department. getapierpv1checklists get /api/erp/v1/checklists">
-<h4><code>erp.checklists.list(query?: ChecklistsQuery): Promise&lt;GetApiErpV1ChecklistsResponse&gt;</code></h4>
+<article class="method" data-search="erp.checklists.list(query?: checklistsquery): promise&lt;tanssresult&lt;getapierpv1checklistsresponse&gt;&gt; list checklists, optionally filtered by company and/or department. getapierpv1checklists get /api/erp/v1/checklists">
+<h4><code>erp.checklists.list(query?: ChecklistsQuery): Promise&lt;TanssResult&lt;GetApiErpV1ChecklistsResponse&gt;&gt;</code></h4>
 <p>List checklists, optionally filtered by company and/or department.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/checklists</code></span><span class="sdk">SDK: <code>getApiErpV1Checklists</code></span></div>
 </article>
-<article class="method" data-search="erp.checklists.assign(args: assignchecklistargs): promise&lt;postapierpv1checklistsassignmentlinktypeidlinkidchecklistidresponse&gt; assign a checklist to a ticket (`linktypeid: 11`). postapierpv1checklistsassignmentlinktypeidlinkidchecklistid post /api/erp/v1/checklists/assignment/{linktypeid}/{linkid}/{checklistid}">
-<h4><code>erp.checklists.assign(args: AssignChecklistArgs): Promise&lt;PostApiErpV1ChecklistsAssignmentLinkTypeIdLinkIdChecklistIdResponse&gt;</code></h4>
+<article class="method" data-search="erp.checklists.assign(args: assignchecklistargs): promise&lt;tanssresult&lt;postapierpv1checklistsassignmentlinktypeidlinkidchecklistidresponse&gt;&gt; assign a checklist to a ticket (`linktypeid: 11`). postapierpv1checklistsassignmentlinktypeidlinkidchecklistid post /api/erp/v1/checklists/assignment/{linktypeid}/{linkid}/{checklistid}">
+<h4><code>erp.checklists.assign(args: AssignChecklistArgs): Promise&lt;TanssResult&lt;PostApiErpV1ChecklistsAssignmentLinkTypeIdLinkIdChecklistIdResponse&gt;&gt;</code></h4>
 <p>Assign a checklist to a ticket (`linkTypeId: 11`).</p>
 <div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/erp/v1/checklists/assignment/{linkTypeId}/{linkId}/{checklistId}</code></span><span class="sdk">SDK: <code>postApiErpV1ChecklistsAssignmentLinkTypeIdLinkIdChecklistId</code></span></div>
 </article>
@@ -233,45 +235,45 @@ optionally scoped to a linked entity. postapierpv1accountingtypesprices post /ap
 <details class="resource" id="erp-companies" open>
 <summary><code>erp.companies</code><span class="count">8 methods</span><span class="src">src/erp/resources/companies.ts</span></summary>
 <p>Company (customer) master data: CRUD plus the ERP lookup and<br>employee/department views scoped to companies.</p>
-<article class="method" data-search="erp.companies.create(body: createcompanybody): promise&lt;postapierpv1companiesresponse&gt; create a new company (customer) record from erp master data. postapierpv1companies post /api/erp/v1/companies">
-<h4><code>erp.companies.create(body: CreateCompanyBody): Promise&lt;PostApiErpV1CompaniesResponse&gt;</code></h4>
+<article class="method" data-search="erp.companies.create(body: createcompanybody): promise&lt;tanssresult&lt;postapierpv1companiesresponse&gt;&gt; create a new company (customer) record from erp master data. postapierpv1companies post /api/erp/v1/companies">
+<h4><code>erp.companies.create(body: CreateCompanyBody): Promise&lt;TanssResult&lt;PostApiErpV1CompaniesResponse&gt;&gt;</code></h4>
 <p>Create a new company (customer) record from ERP master data.</p>
 <div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/erp/v1/companies</code></span><span class="sdk">SDK: <code>postApiErpV1Companies</code></span></div>
 </article>
-<article class="method" data-search="erp.companies.get(id: number): promise&lt;getapierpv1companiesidresponse&gt; read the company record identified by `id`. getapierpv1companiesid get /api/erp/v1/companies/{id}">
-<h4><code>erp.companies.get(id: number): Promise&lt;GetApiErpV1CompaniesIdResponse&gt;</code></h4>
+<article class="method" data-search="erp.companies.get(id: number): promise&lt;tanssresult&lt;getapierpv1companiesidresponse&gt;&gt; read the company record identified by `id`. getapierpv1companiesid get /api/erp/v1/companies/{id}">
+<h4><code>erp.companies.get(id: number): Promise&lt;TanssResult&lt;GetApiErpV1CompaniesIdResponse&gt;&gt;</code></h4>
 <p>Read the company record identified by `id`.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/companies/{id}</code></span><span class="sdk">SDK: <code>getApiErpV1CompaniesId</code></span></div>
 </article>
-<article class="method" data-search="erp.companies.update(id: number, body: updatecompanybody): promise&lt;putapierpv1companiesidresponse&gt; update the company identified by `id` with erp master-data changes. putapierpv1companiesid put /api/erp/v1/companies/{id}">
-<h4><code>erp.companies.update(id: number, body: UpdateCompanyBody): Promise&lt;PutApiErpV1CompaniesIdResponse&gt;</code></h4>
+<article class="method" data-search="erp.companies.update(id: number, body: updatecompanybody): promise&lt;tanssresult&lt;putapierpv1companiesidresponse&gt;&gt; update the company identified by `id` with erp master-data changes. putapierpv1companiesid put /api/erp/v1/companies/{id}">
+<h4><code>erp.companies.update(id: number, body: UpdateCompanyBody): Promise&lt;TanssResult&lt;PutApiErpV1CompaniesIdResponse&gt;&gt;</code></h4>
 <p>Update the company identified by `id` with ERP master-data changes.</p>
 <div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/erp/v1/companies/{id}</code></span><span class="sdk">SDK: <code>putApiErpV1CompaniesId</code></span></div>
 </article>
-<article class="method" data-search="erp.companies.remove(id: number): promise&lt;void&gt; delete the company identified by `id` with its dependent data. deleteapierpv1companiesid delete /api/erp/v1/companies/{id}">
-<h4><code>erp.companies.remove(id: number): Promise&lt;void&gt;</code></h4>
+<article class="method" data-search="erp.companies.remove(id: number): promise&lt;tanssresult&lt;void&gt;&gt; delete the company identified by `id` with its dependent data. deleteapierpv1companiesid delete /api/erp/v1/companies/{id}">
+<h4><code>erp.companies.remove(id: number): Promise&lt;TanssResult&lt;void&gt;&gt;</code></h4>
 <p>Delete the company identified by `id` with its dependent data.</p>
 <div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/erp/v1/companies/{id}</code></span><span class="sdk">SDK: <code>deleteApiErpV1CompaniesId</code></span></div>
 </article>
-<article class="method" data-search="erp.companies.searchbydisplayid(displayid: string): promise&lt;getapierpv1companiessearchiddisplayidresponse&gt; search customers by the external erp customer number (`displayid`). getapierpv1companiessearchiddisplayid get /api/erp/v1/companies/searchid/{displayid}">
-<h4><code>erp.companies.searchByDisplayId(displayId: string): Promise&lt;GetApiErpV1CompaniesSearchIdDisplayIdResponse&gt;</code></h4>
+<article class="method" data-search="erp.companies.searchbydisplayid(displayid: string): promise&lt;tanssresult&lt;getapierpv1companiessearchiddisplayidresponse&gt;&gt; search customers by the external erp customer number (`displayid`). getapierpv1companiessearchiddisplayid get /api/erp/v1/companies/searchid/{displayid}">
+<h4><code>erp.companies.searchByDisplayId(displayId: string): Promise&lt;TanssResult&lt;GetApiErpV1CompaniesSearchIdDisplayIdResponse&gt;&gt;</code></h4>
 <p>Search customers by the external ERP customer number (`displayId`).</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/companies/searchId/{displayId}</code></span><span class="sdk">SDK: <code>getApiErpV1CompaniesSearchIdDisplayId</code></span></div>
 </article>
-<article class="method" data-search="erp.companies.employees(query?: companiesemployeesquery): promise&lt;getapierpv1companiesemployeesresponse&gt; list employees of the own company (or filter by `companyid` /
+<article class="method" data-search="erp.companies.employees(query?: companiesemployeesquery): promise&lt;tanssresult&lt;getapierpv1companiesemployeesresponse&gt;&gt; list employees of the own company (or filter by `companyid` /
 `companynumber`). getapierpv1companiesemployees get /api/erp/v1/companies/employees">
-<h4><code>erp.companies.employees(query?: CompaniesEmployeesQuery): Promise&lt;GetApiErpV1CompaniesEmployeesResponse&gt;</code></h4>
+<h4><code>erp.companies.employees(query?: CompaniesEmployeesQuery): Promise&lt;TanssResult&lt;GetApiErpV1CompaniesEmployeesResponse&gt;&gt;</code></h4>
 <p>List employees of the own company (or filter by `companyId` /<br>`companyNumber`).</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/companies/employees</code></span><span class="sdk">SDK: <code>getApiErpV1CompaniesEmployees</code></span></div>
 </article>
-<article class="method" data-search="erp.companies.departments(): promise&lt;getapierpv1companiesdepartmentsresponse&gt; list the company departments (abteilungen) configured in tanss. getapierpv1companiesdepartments get /api/erp/v1/companies/departments">
-<h4><code>erp.companies.departments(): Promise&lt;GetApiErpV1CompaniesDepartmentsResponse&gt;</code></h4>
+<article class="method" data-search="erp.companies.departments(): promise&lt;tanssresult&lt;getapierpv1companiesdepartmentsresponse&gt;&gt; list the company departments (abteilungen) configured in tanss. getapierpv1companiesdepartments get /api/erp/v1/companies/departments">
+<h4><code>erp.companies.departments(): Promise&lt;TanssResult&lt;GetApiErpV1CompaniesDepartmentsResponse&gt;&gt;</code></h4>
 <p>List the company departments (Abteilungen) configured in TANSS.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/companies/departments</code></span><span class="sdk">SDK: <code>getApiErpV1CompaniesDepartments</code></span></div>
 </article>
-<article class="method" data-search="erp.companies.employeesdepartments(): promise&lt;getapierpv1companiesemployeesdepartmentsresponse&gt; map of department lists keyed by employee id for all active
+<article class="method" data-search="erp.companies.employeesdepartments(): promise&lt;tanssresult&lt;getapierpv1companiesemployeesdepartmentsresponse&gt;&gt; map of department lists keyed by employee id for all active
 employees of the own company. getapierpv1companiesemployeesdepartments get /api/erp/v1/companies/employees/departments">
-<h4><code>erp.companies.employeesDepartments(): Promise&lt;GetApiErpV1CompaniesEmployeesDepartmentsResponse&gt;</code></h4>
+<h4><code>erp.companies.employeesDepartments(): Promise&lt;TanssResult&lt;GetApiErpV1CompaniesEmployeesDepartmentsResponse&gt;&gt;</code></h4>
 <p>Map of department lists keyed by employee ID for all active<br>employees of the own company.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/companies/employees/departments</code></span><span class="sdk">SDK: <code>getApiErpV1CompaniesEmployeesDepartments</code></span></div>
 </article>
@@ -279,30 +281,30 @@ employees of the own company. getapierpv1companiesemployeesdepartments get /api/
 <details class="resource" id="erp-customers" open>
 <summary><code>erp.customers</code><span class="count">4 methods</span><span class="src">src/erp/resources/customers.ts</span></summary>
 <p>Legacy PHP ERP bridge: customer master data sync and invoice reads.</p>
-<article class="method" data-search="erp.customers.listall(): promise&lt;getapierpv1customersresponse&gt; read the full customer list through the legacy erp backend bridge (`modified=-1`). getapierpv1customers get /api/erp/v1/customers">
-<h4><code>erp.customers.listAll(): Promise&lt;GetApiErpV1CustomersResponse&gt;</code></h4>
+<article class="method" data-search="erp.customers.listall(): promise&lt;tanssresult&lt;getapierpv1customersresponse&gt;&gt; read the full customer list through the legacy erp backend bridge (`modified=-1`). getapierpv1customers get /api/erp/v1/customers">
+<h4><code>erp.customers.listAll(): Promise&lt;TanssResult&lt;GetApiErpV1CustomersResponse&gt;&gt;</code></h4>
 <p>Read the full customer list through the legacy ERP backend bridge (`modified=-1`).</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/customers</code></span><span class="sdk">SDK: <code>getApiErpV1Customers</code></span></div>
 </article>
-<article class="method" data-search="erp.customers.listmodified(modified: number): promise&lt;getapierpv1customersresponse&gt; read customers modified since the given unix timestamp.
+<article class="method" data-search="erp.customers.listmodified(modified: number): promise&lt;tanssresult&lt;getapierpv1customersresponse&gt;&gt; read customers modified since the given unix timestamp.
 
 passes `modified` as a query parameter per the spec
 (`get /api/erp/v1/customers?modified=&lt;unixtimestamp&gt;`). getapierpv1customers get /api/erp/v1/customers">
-<h4><code>erp.customers.listModified(modified: number): Promise&lt;GetApiErpV1CustomersResponse&gt;</code></h4>
+<h4><code>erp.customers.listModified(modified: number): Promise&lt;TanssResult&lt;GetApiErpV1CustomersResponse&gt;&gt;</code></h4>
 <p>Read customers modified since the given Unix timestamp.</p>
 <p>Passes `modified` as a query parameter per the spec<br>(`GET /api/erp/v1/customers?modified=&lt;unixTimestamp&gt;`).</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/customers</code></span><span class="sdk">SDK: <code>getApiErpV1Customers</code></span></div>
 </article>
-<article class="method" data-search="erp.customers.upsert(body: upsertcustomersbody): promise&lt;postapierpv1customersresponse&gt; create or update customer data via the legacy erp backend bridge.
+<article class="method" data-search="erp.customers.upsert(body: upsertcustomersbody): promise&lt;tanssresult&lt;postapierpv1customersresponse&gt;&gt; create or update customer data via the legacy erp backend bridge.
 
 the endpoint takes a raw string body (no json wrapping). postapierpv1customers post /api/erp/v1/customers">
-<h4><code>erp.customers.upsert(body: UpsertCustomersBody): Promise&lt;PostApiErpV1CustomersResponse&gt;</code></h4>
+<h4><code>erp.customers.upsert(body: UpsertCustomersBody): Promise&lt;TanssResult&lt;PostApiErpV1CustomersResponse&gt;&gt;</code></h4>
 <p>Create or update customer data via the legacy ERP backend bridge.</p>
 <p>The endpoint takes a raw string body (no JSON wrapping).</p>
 <div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/erp/v1/customers</code></span><span class="sdk">SDK: <code>postApiErpV1Customers</code></span></div>
 </article>
-<article class="method" data-search="erp.customers.invoices(query?: invoicesquery): promise&lt;getapierpv1invoicesresponse&gt; read invoices for the given customer from the legacy erp backend. getapierpv1invoices get /api/erp/v1/invoices">
-<h4><code>erp.customers.invoices(query?: InvoicesQuery): Promise&lt;GetApiErpV1InvoicesResponse&gt;</code></h4>
+<article class="method" data-search="erp.customers.invoices(query?: invoicesquery): promise&lt;tanssresult&lt;getapierpv1invoicesresponse&gt;&gt; read invoices for the given customer from the legacy erp backend. getapierpv1invoices get /api/erp/v1/invoices">
+<h4><code>erp.customers.invoices(query?: InvoicesQuery): Promise&lt;TanssResult&lt;GetApiErpV1InvoicesResponse&gt;&gt;</code></h4>
 <p>Read invoices for the given customer from the legacy ERP backend.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/invoices</code></span><span class="sdk">SDK: <code>getApiErpV1Invoices</code></span></div>
 </article>
@@ -310,13 +312,13 @@ the endpoint takes a raw string body (no json wrapping). postapierpv1customers p
 <details class="resource" id="erp-departments" open>
 <summary><code>erp.departments</code><span class="count">2 methods</span><span class="src">src/erp/resources/departments.ts</span></summary>
 <p>Departments (Abteilungen): company-wide list plus the employees assigned<br>to a single department.</p>
-<article class="method" data-search="erp.departments.list(): promise&lt;getapierpv1companiesdepartmentsresponse&gt; list the company departments configured in tanss. getapierpv1companiesdepartments get /api/erp/v1/companies/departments">
-<h4><code>erp.departments.list(): Promise&lt;GetApiErpV1CompaniesDepartmentsResponse&gt;</code></h4>
+<article class="method" data-search="erp.departments.list(): promise&lt;tanssresult&lt;getapierpv1companiesdepartmentsresponse&gt;&gt; list the company departments configured in tanss. getapierpv1companiesdepartments get /api/erp/v1/companies/departments">
+<h4><code>erp.departments.list(): Promise&lt;TanssResult&lt;GetApiErpV1CompaniesDepartmentsResponse&gt;&gt;</code></h4>
 <p>List the company departments configured in TANSS.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/companies/departments</code></span><span class="sdk">SDK: <code>getApiErpV1CompaniesDepartments</code></span></div>
 </article>
-<article class="method" data-search="erp.departments.employees(departmentid: number): promise&lt;getapierpv1departmentsdepartmentidemployeesresponse&gt; list all employees of the given department. getapierpv1departmentsdepartmentidemployees get /api/erp/v1/departments/{departmentid}/employees">
-<h4><code>erp.departments.employees(departmentId: number): Promise&lt;GetApiErpV1DepartmentsDepartmentIdEmployeesResponse&gt;</code></h4>
+<article class="method" data-search="erp.departments.employees(departmentid: number): promise&lt;tanssresult&lt;getapierpv1departmentsdepartmentidemployeesresponse&gt;&gt; list all employees of the given department. getapierpv1departmentsdepartmentidemployees get /api/erp/v1/departments/{departmentid}/employees">
+<h4><code>erp.departments.employees(departmentId: number): Promise&lt;TanssResult&lt;GetApiErpV1DepartmentsDepartmentIdEmployeesResponse&gt;&gt;</code></h4>
 <p>List all employees of the given department.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/departments/{departmentId}/employees</code></span><span class="sdk">SDK: <code>getApiErpV1DepartmentsDepartmentIdEmployees</code></span></div>
 </article>
@@ -324,23 +326,23 @@ the endpoint takes a raw string body (no json wrapping). postapierpv1customers p
 <details class="resource" id="erp-employees" open>
 <summary><code>erp.employees</code><span class="count">4 methods</span><span class="src">src/erp/resources/employees.ts</span></summary>
 <p>Employee master data: CRUD plus the departments an employee belongs to.</p>
-<article class="method" data-search="erp.employees.create(body: createemployeebody): promise&lt;postapierpv1employeesresponse&gt; create a new employee record from the erp payload. postapierpv1employees post /api/erp/v1/employees">
-<h4><code>erp.employees.create(body: CreateEmployeeBody): Promise&lt;PostApiErpV1EmployeesResponse&gt;</code></h4>
+<article class="method" data-search="erp.employees.create(body: createemployeebody): promise&lt;tanssresult&lt;postapierpv1employeesresponse&gt;&gt; create a new employee record from the erp payload. postapierpv1employees post /api/erp/v1/employees">
+<h4><code>erp.employees.create(body: CreateEmployeeBody): Promise&lt;TanssResult&lt;PostApiErpV1EmployeesResponse&gt;&gt;</code></h4>
 <p>Create a new employee record from the ERP payload.</p>
 <div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/erp/v1/employees</code></span><span class="sdk">SDK: <code>postApiErpV1Employees</code></span></div>
 </article>
-<article class="method" data-search="erp.employees.get(id: number): promise&lt;getapierpv1employeesidresponse&gt; read the single employee record identified by `id`. getapierpv1employeesid get /api/erp/v1/employees/{id}">
-<h4><code>erp.employees.get(id: number): Promise&lt;GetApiErpV1EmployeesIdResponse&gt;</code></h4>
+<article class="method" data-search="erp.employees.get(id: number): promise&lt;tanssresult&lt;getapierpv1employeesidresponse&gt;&gt; read the single employee record identified by `id`. getapierpv1employeesid get /api/erp/v1/employees/{id}">
+<h4><code>erp.employees.get(id: number): Promise&lt;TanssResult&lt;GetApiErpV1EmployeesIdResponse&gt;&gt;</code></h4>
 <p>Read the single employee record identified by `id`.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/employees/{id}</code></span><span class="sdk">SDK: <code>getApiErpV1EmployeesId</code></span></div>
 </article>
-<article class="method" data-search="erp.employees.update(id: number, body: updateemployeebody): promise&lt;putapierpv1employeesidresponse&gt; update the employee record identified by `id`. putapierpv1employeesid put /api/erp/v1/employees/{id}">
-<h4><code>erp.employees.update(id: number, body: UpdateEmployeeBody): Promise&lt;PutApiErpV1EmployeesIdResponse&gt;</code></h4>
+<article class="method" data-search="erp.employees.update(id: number, body: updateemployeebody): promise&lt;tanssresult&lt;putapierpv1employeesidresponse&gt;&gt; update the employee record identified by `id`. putapierpv1employeesid put /api/erp/v1/employees/{id}">
+<h4><code>erp.employees.update(id: number, body: UpdateEmployeeBody): Promise&lt;TanssResult&lt;PutApiErpV1EmployeesIdResponse&gt;&gt;</code></h4>
 <p>Update the employee record identified by `id`.</p>
 <div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/erp/v1/employees/{id}</code></span><span class="sdk">SDK: <code>putApiErpV1EmployeesId</code></span></div>
 </article>
-<article class="method" data-search="erp.employees.departments(employeeid: number): promise&lt;getapierpv1employeesemployeeiddepartmentsresponse&gt; list all departments associated with the given employee. getapierpv1employeesemployeeiddepartments get /api/erp/v1/employees/{employeeid}/departments">
-<h4><code>erp.employees.departments(employeeId: number): Promise&lt;GetApiErpV1EmployeesEmployeeIdDepartmentsResponse&gt;</code></h4>
+<article class="method" data-search="erp.employees.departments(employeeid: number): promise&lt;tanssresult&lt;getapierpv1employeesemployeeiddepartmentsresponse&gt;&gt; list all departments associated with the given employee. getapierpv1employeesemployeeiddepartments get /api/erp/v1/employees/{employeeid}/departments">
+<h4><code>erp.employees.departments(employeeId: number): Promise&lt;TanssResult&lt;GetApiErpV1EmployeesEmployeeIdDepartmentsResponse&gt;&gt;</code></h4>
 <p>List all departments associated with the given employee.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/employees/{employeeId}/departments</code></span><span class="sdk">SDK: <code>getApiErpV1EmployeesEmployeeIdDepartments</code></span></div>
 </article>
@@ -348,22 +350,22 @@ the endpoint takes a raw string body (no json wrapping). postapierpv1customers p
 <details class="resource" id="erp-tickets" open>
 <summary><code>erp.tickets</code><span class="count">4 methods</span><span class="src">src/erp/resources/tickets.ts</span></summary>
 <p>Tickets as seen by ERP integrations: create tickets, resolve status/type<br>mappings, and upload documents or images into a ticket.</p>
-<article class="method" data-search="erp.tickets.create(body: createerpticketbody): promise&lt;postapierpv1ticketsresponse&gt; create a new ticket in the database. postapierpv1tickets post /api/erp/v1/tickets">
-<h4><code>erp.tickets.create(body: CreateErpTicketBody): Promise&lt;PostApiErpV1TicketsResponse&gt;</code></h4>
+<article class="method" data-search="erp.tickets.create(body: createerpticketbody): promise&lt;tanssresult&lt;postapierpv1ticketsresponse&gt;&gt; create a new ticket in the database. postapierpv1tickets post /api/erp/v1/tickets">
+<h4><code>erp.tickets.create(body: CreateErpTicketBody): Promise&lt;TanssResult&lt;PostApiErpV1TicketsResponse&gt;&gt;</code></h4>
 <p>Create a new ticket in the database.</p>
 <div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/erp/v1/tickets</code></span><span class="sdk">SDK: <code>postApiErpV1Tickets</code></span></div>
 </article>
-<article class="method" data-search="erp.tickets.statuses(): promise&lt;getapierpv1ticketsstatusresponse&gt; list all ticket states configured in tanss (for status mapping). getapierpv1ticketsstatus get /api/erp/v1/tickets/status">
-<h4><code>erp.tickets.statuses(): Promise&lt;GetApiErpV1TicketsStatusResponse&gt;</code></h4>
+<article class="method" data-search="erp.tickets.statuses(): promise&lt;tanssresult&lt;getapierpv1ticketsstatusresponse&gt;&gt; list all ticket states configured in tanss (for status mapping). getapierpv1ticketsstatus get /api/erp/v1/tickets/status">
+<h4><code>erp.tickets.statuses(): Promise&lt;TanssResult&lt;GetApiErpV1TicketsStatusResponse&gt;&gt;</code></h4>
 <p>List all ticket states configured in TANSS (for status mapping).</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/tickets/status</code></span><span class="sdk">SDK: <code>getApiErpV1TicketsStatus</code></span></div>
 </article>
-<article class="method" data-search="erp.tickets.types(): promise&lt;getapierpv1ticketstypesresponse&gt; list all active ticket types configured in tanss. getapierpv1ticketstypes get /api/erp/v1/tickets/types">
-<h4><code>erp.tickets.types(): Promise&lt;GetApiErpV1TicketsTypesResponse&gt;</code></h4>
+<article class="method" data-search="erp.tickets.types(): promise&lt;tanssresult&lt;getapierpv1ticketstypesresponse&gt;&gt; list all active ticket types configured in tanss. getapierpv1ticketstypes get /api/erp/v1/tickets/types">
+<h4><code>erp.tickets.types(): Promise&lt;TanssResult&lt;GetApiErpV1TicketsTypesResponse&gt;&gt;</code></h4>
 <p>List all active ticket types configured in TANSS.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/erp/v1/tickets/types</code></span><span class="sdk">SDK: <code>getApiErpV1TicketsTypes</code></span></div>
 </article>
-<article class="method" data-search="erp.tickets.upload(ticketid: number, files: ticketuploadinput | uploadticketfilebody, options: ticketuploadoptions = {}): promise&lt;postapierpv1ticketsticketiduploadresponse&gt; upload one or more documents or images into the given ticket.
+<article class="method" data-search="erp.tickets.upload(ticketid: number, files: ticketuploadinput | uploadticketfilebody, options: ticketuploadoptions = {}): promise&lt;tanssresult&lt;postapierpv1ticketsticketiduploadresponse&gt;&gt; upload one or more documents or images into the given ticket.
 
 accepts plain `blob`/`file`s, `{ file, description }` entries, or a
 raw `{ files, descriptions?, internal? }` body. with several files,
@@ -373,7 +375,7 @@ since tanss answers `400` otherwise.
 ```ts
 await erp.tickets.upload(42, [{ file: pdf, description: 'invoice' }, screenshot])
 ``` postapierpv1ticketsticketidupload post /api/erp/v1/tickets/{ticketid}/upload">
-<h4><code>erp.tickets.upload(ticketId: number, files: TicketUploadInput | UploadTicketFileBody, options: TicketUploadOptions = {}): Promise&lt;PostApiErpV1TicketsTicketIdUploadResponse&gt;</code></h4>
+<h4><code>erp.tickets.upload(ticketId: number, files: TicketUploadInput | UploadTicketFileBody, options: TicketUploadOptions = {}): Promise&lt;TanssResult&lt;PostApiErpV1TicketsTicketIdUploadResponse&gt;&gt;</code></h4>
 <p>Upload one or more documents or images into the given ticket.</p>
 <p>Accepts plain `Blob`/`File`s, `{ file, description }` entries, or a<br>raw `{ files, descriptions?, internal? }` body. With several files,<br>one `descriptions` part per file is sent (empty where none is given)<br>since TANSS answers `400` otherwise.</p>
 <p>```ts<br>await erp.tickets.upload(42, [{ file: pdf, description: 'Invoice' }, screenshot])<br>```</p>

@@ -18,7 +18,7 @@ import type {
 	PutApiV1OffersErpSelectionsErpSelectionIdData,
 	PutApiV1OffersErpSelectionsErpSelectionIdResponse,
 } from '../../generated/types.gen'
-import { ensureData, ensureSuccess } from '../../shared/errors'
+import { type TanssResult, toResult } from '../../shared/result'
 
 export type CreateErpSelectionBody = PostApiV1OffersErpSelectionsData['body']
 export type UpdateErpSelectionBody = PutApiV1OffersErpSelectionsErpSelectionIdData['body']
@@ -33,20 +33,19 @@ export function createOffersResource(client: Client) {
 		/**
 		 * Create a new ERP selection including its materials.
 		 */
-		async create(body: CreateErpSelectionBody): Promise<PostApiV1OffersErpSelectionsResponse> {
-			return ensureData(
-				await postApiV1OffersErpSelections({ body, client }),
-				'tanss.offers.create',
-			)
+		async create(
+			body: CreateErpSelectionBody,
+		): Promise<TanssResult<PostApiV1OffersErpSelectionsResponse>> {
+			return toResult(postApiV1OffersErpSelections({ body, client }), 'tanss.offers.create')
 		},
 		/**
 		 * Fetch an ERP selection (including material) by id.
 		 */
 		async get(
 			erpSelectionId: number,
-		): Promise<GetApiV1OffersErpSelectionsErpSelectionIdResponse> {
-			return ensureData(
-				await getApiV1OffersErpSelectionsErpSelectionId({
+		): Promise<TanssResult<GetApiV1OffersErpSelectionsErpSelectionIdResponse>> {
+			return toResult(
+				getApiV1OffersErpSelectionsErpSelectionId({
 					path: { erpSelectionId },
 					client,
 				}),
@@ -59,9 +58,9 @@ export function createOffersResource(client: Client) {
 		async update(
 			erpSelectionId: number,
 			body: UpdateErpSelectionBody,
-		): Promise<PutApiV1OffersErpSelectionsErpSelectionIdResponse> {
-			return ensureData(
-				await putApiV1OffersErpSelectionsErpSelectionId({
+		): Promise<TanssResult<PutApiV1OffersErpSelectionsErpSelectionIdResponse>> {
+			return toResult(
+				putApiV1OffersErpSelectionsErpSelectionId({
 					path: { erpSelectionId },
 					body,
 					client,
@@ -74,23 +73,24 @@ export function createOffersResource(client: Client) {
 		 */
 		async remove(
 			erpSelectionId: number,
-		): Promise<DeleteApiV1OffersErpSelectionsErpSelectionIdResponse> {
+		): Promise<TanssResult<DeleteApiV1OffersErpSelectionsErpSelectionIdResponse>> {
 			// The endpoint answers 204 with an empty JSON object at runtime.
-			const result = await deleteApiV1OffersErpSelectionsErpSelectionId({
-				path: { erpSelectionId },
-				client,
-			})
-			ensureSuccess(result, 'tanss.offers.remove')
-			return result.data as DeleteApiV1OffersErpSelectionsErpSelectionIdResponse
+			return toResult(
+				deleteApiV1OffersErpSelectionsErpSelectionId({
+					path: { erpSelectionId },
+					client,
+				}),
+				'tanss.offers.remove',
+			)
 		},
 		/**
 		 * List materials for the "material picker".
 		 */
 		async matPicker(
 			query: MatPickerQuery,
-		): Promise<GetApiV1OffersErpSelectionsMatPickerResponse> {
-			return ensureData(
-				await getApiV1OffersErpSelectionsMatPicker({ query, client }),
+		): Promise<TanssResult<GetApiV1OffersErpSelectionsMatPickerResponse>> {
+			return toResult(
+				getApiV1OffersErpSelectionsMatPicker({ query, client }),
 				'tanss.offers.matPicker',
 			)
 		},
@@ -99,9 +99,9 @@ export function createOffersResource(client: Client) {
 		 */
 		async matPickerBySelection(
 			erpSelectionId: number,
-		): Promise<GetApiV1OffersErpSelectionsMatPickerErpSelectionIdResponse> {
-			return ensureData(
-				await getApiV1OffersErpSelectionsMatPickerErpSelectionId({
+		): Promise<TanssResult<GetApiV1OffersErpSelectionsMatPickerErpSelectionIdResponse>> {
+			return toResult(
+				getApiV1OffersErpSelectionsMatPickerErpSelectionId({
 					path: { erpSelectionId },
 					client,
 				}),

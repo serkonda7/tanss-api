@@ -25,7 +25,7 @@ import type {
 	PutApiErpV1TypesTypeIdData,
 	PutApiErpV1TypesTypeIdResponse,
 } from '../../generated/types.gen'
-import { ensureData, ensureSuccess } from '../../shared/errors'
+import { type TanssResult, toResult, toVoidResult } from '../../shared/result'
 
 export type CreateCompanyCategoryBody = PostApiErpV1CompanyCategoriesCategoryIdData['body']
 export type UpdateCompanyCategoryBody = PutApiErpV1CompanyCategoriesCategoryIdData['body']
@@ -41,15 +41,17 @@ export function createCategoriesResource(client: Client) {
 		/**
 		 * List all company categories with their associated company types.
 		 */
-		async list(): Promise<GetApiErpV1CompanyCategoriesResponse> {
-			return ensureData(await getApiErpV1CompanyCategories({ client }), 'erp.categories.list')
+		async list(): Promise<TanssResult<GetApiErpV1CompanyCategoriesResponse>> {
+			return toResult(getApiErpV1CompanyCategories({ client }), 'erp.categories.list')
 		},
 		/**
 		 * Read the single company category identified by `categoryId`.
 		 */
-		async get(categoryId: number): Promise<GetApiErpV1CompanyCategoriesCategoryIdResponse> {
-			return ensureData(
-				await getApiErpV1CompanyCategoriesCategoryId({ path: { categoryId }, client }),
+		async get(
+			categoryId: number,
+		): Promise<TanssResult<GetApiErpV1CompanyCategoriesCategoryIdResponse>> {
+			return toResult(
+				getApiErpV1CompanyCategoriesCategoryId({ path: { categoryId }, client }),
 				'erp.categories.get',
 			)
 		},
@@ -59,9 +61,9 @@ export function createCategoriesResource(client: Client) {
 		async create(
 			categoryId: string,
 			body: CreateCompanyCategoryBody,
-		): Promise<PostApiErpV1CompanyCategoriesCategoryIdResponse> {
-			return ensureData(
-				await postApiErpV1CompanyCategoriesCategoryId({
+		): Promise<TanssResult<PostApiErpV1CompanyCategoriesCategoryIdResponse>> {
+			return toResult(
+				postApiErpV1CompanyCategoriesCategoryId({
 					path: { categoryId },
 					body,
 					client,
@@ -75,9 +77,9 @@ export function createCategoriesResource(client: Client) {
 		async update(
 			categoryId: number,
 			body: UpdateCompanyCategoryBody,
-		): Promise<PutApiErpV1CompanyCategoriesCategoryIdResponse> {
-			return ensureData(
-				await putApiErpV1CompanyCategoriesCategoryId({
+		): Promise<TanssResult<PutApiErpV1CompanyCategoriesCategoryIdResponse>> {
+			return toResult(
+				putApiErpV1CompanyCategoriesCategoryId({
 					path: { categoryId },
 					body,
 					client,
@@ -88,9 +90,9 @@ export function createCategoriesResource(client: Client) {
 		/**
 		 * Delete the company category identified by `categoryId`.
 		 */
-		async remove(categoryId: number): Promise<void> {
-			ensureSuccess(
-				await deleteApiErpV1CompanyCategoriesCategoryId({ path: { categoryId }, client }),
+		async remove(categoryId: number): Promise<TanssResult<void>> {
+			return toVoidResult(
+				deleteApiErpV1CompanyCategoriesCategoryId({ path: { categoryId }, client }),
 				'erp.categories.remove',
 			)
 		},
@@ -107,23 +109,20 @@ export function createCompanyTypesResource(client: Client) {
 		/**
 		 * List all company types configured in TANSS.
 		 */
-		async list(): Promise<GetApiErpV1TypesResponse> {
-			return ensureData(await getApiErpV1Types({ client }), 'erp.types.list')
+		async list(): Promise<TanssResult<GetApiErpV1TypesResponse>> {
+			return toResult(getApiErpV1Types({ client }), 'erp.types.list')
 		},
 		/**
 		 * Read the single company type identified by `typeId`.
 		 */
-		async get(typeId: number): Promise<GetApiErpV1TypesTypeIdResponse> {
-			return ensureData(
-				await getApiErpV1TypesTypeId({ path: { typeId }, client }),
-				'erp.types.get',
-			)
+		async get(typeId: number): Promise<TanssResult<GetApiErpV1TypesTypeIdResponse>> {
+			return toResult(getApiErpV1TypesTypeId({ path: { typeId }, client }), 'erp.types.get')
 		},
 		/**
 		 * Create a new company type and assign it to a category.
 		 */
-		async create(body: CreateCompanyTypeBody): Promise<PostApiErpV1TypesResponse> {
-			return ensureData(await postApiErpV1Types({ body, client }), 'erp.types.create')
+		async create(body: CreateCompanyTypeBody): Promise<TanssResult<PostApiErpV1TypesResponse>> {
+			return toResult(postApiErpV1Types({ body, client }), 'erp.types.create')
 		},
 		/**
 		 * Update the company type identified by `typeId`.
@@ -131,18 +130,18 @@ export function createCompanyTypesResource(client: Client) {
 		async update(
 			typeId: number,
 			body: UpdateCompanyTypeBody,
-		): Promise<PutApiErpV1TypesTypeIdResponse> {
-			return ensureData(
-				await putApiErpV1TypesTypeId({ path: { typeId }, body, client }),
+		): Promise<TanssResult<PutApiErpV1TypesTypeIdResponse>> {
+			return toResult(
+				putApiErpV1TypesTypeId({ path: { typeId }, body, client }),
 				'erp.types.update',
 			)
 		},
 		/**
 		 * Delete the company type identified by `typeId`.
 		 */
-		async remove(typeId: number): Promise<void> {
-			ensureSuccess(
-				await deleteApiErpV1TypesTypeId({ path: { typeId }, client }),
+		async remove(typeId: number): Promise<TanssResult<void>> {
+			return toVoidResult(
+				deleteApiErpV1TypesTypeId({ path: { typeId }, client }),
 				'erp.types.remove',
 			)
 		},

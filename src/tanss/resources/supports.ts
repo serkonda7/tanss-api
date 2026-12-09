@@ -4,7 +4,7 @@ import type {
 	PutApiV1SupportsListData,
 	PutApiV1SupportsListResponse,
 } from '../../generated/types.gen'
-import { ensureData } from '../../shared/errors'
+import { type TanssResult, toResult } from '../../shared/result'
 
 export type SupportsListBody = PutApiV1SupportsListData['body']
 
@@ -20,8 +20,10 @@ export function createSupportsResource(client: Client) {
 		 * referenced ids and `meta.listProperties.supports` carries per-entry
 		 * extras such as durations and edit/delete permissions.
 		 */
-		async list(body: SupportsListBody = {}): Promise<PutApiV1SupportsListResponse> {
-			return ensureData(await putApiV1SupportsList({ body, client }), 'tanss.supports.list')
+		async list(
+			body: SupportsListBody = {},
+		): Promise<TanssResult<PutApiV1SupportsListResponse>> {
+			return toResult(putApiV1SupportsList({ body, client }), 'tanss.supports.list')
 		},
 	}
 }

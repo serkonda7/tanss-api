@@ -7,7 +7,7 @@ import type {
 	GetApiErpV1CompaniesDepartmentsResponse,
 	GetApiErpV1DepartmentsDepartmentIdEmployeesResponse,
 } from '../../generated/types.gen'
-import { ensureData } from '../../shared/errors'
+import { type TanssResult, toResult } from '../../shared/result'
 
 /**
  * Departments (Abteilungen): company-wide list plus the employees assigned
@@ -18,20 +18,17 @@ export function createDepartmentsResource(client: Client) {
 		/**
 		 * List the company departments configured in TANSS.
 		 */
-		async list(): Promise<GetApiErpV1CompaniesDepartmentsResponse> {
-			return ensureData(
-				await getApiErpV1CompaniesDepartments({ client }),
-				'erp.departments.list',
-			)
+		async list(): Promise<TanssResult<GetApiErpV1CompaniesDepartmentsResponse>> {
+			return toResult(getApiErpV1CompaniesDepartments({ client }), 'erp.departments.list')
 		},
 		/**
 		 * List all employees of the given department.
 		 */
 		async employees(
 			departmentId: number,
-		): Promise<GetApiErpV1DepartmentsDepartmentIdEmployeesResponse> {
-			return ensureData(
-				await getApiErpV1DepartmentsDepartmentIdEmployees({
+		): Promise<TanssResult<GetApiErpV1DepartmentsDepartmentIdEmployeesResponse>> {
+			return toResult(
+				getApiErpV1DepartmentsDepartmentIdEmployees({
 					path: { departmentId },
 					client,
 				}),

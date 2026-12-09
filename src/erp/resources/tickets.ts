@@ -13,7 +13,7 @@ import type {
 	PostApiErpV1TicketsTicketIdUploadData,
 	PostApiErpV1TicketsTicketIdUploadResponse,
 } from '../../generated/types.gen'
-import { ensureData } from '../../shared/errors'
+import { type TanssResult, toResult } from '../../shared/result'
 import {
 	type TicketUploadInput,
 	type TicketUploadOptions,
@@ -38,20 +38,20 @@ export function createTicketsResource(client: Client) {
 		/**
 		 * Create a new ticket in the database.
 		 */
-		async create(body: CreateErpTicketBody): Promise<PostApiErpV1TicketsResponse> {
-			return ensureData(await postApiErpV1Tickets({ body, client }), 'erp.tickets.create')
+		async create(body: CreateErpTicketBody): Promise<TanssResult<PostApiErpV1TicketsResponse>> {
+			return toResult(postApiErpV1Tickets({ body, client }), 'erp.tickets.create')
 		},
 		/**
 		 * List all ticket states configured in TANSS (for status mapping).
 		 */
-		async statuses(): Promise<GetApiErpV1TicketsStatusResponse> {
-			return ensureData(await getApiErpV1TicketsStatus({ client }), 'erp.tickets.statuses')
+		async statuses(): Promise<TanssResult<GetApiErpV1TicketsStatusResponse>> {
+			return toResult(getApiErpV1TicketsStatus({ client }), 'erp.tickets.statuses')
 		},
 		/**
 		 * List all active ticket types configured in TANSS.
 		 */
-		async types(): Promise<GetApiErpV1TicketsTypesResponse> {
-			return ensureData(await getApiErpV1TicketsTypes({ client }), 'erp.tickets.types')
+		async types(): Promise<TanssResult<GetApiErpV1TicketsTypesResponse>> {
+			return toResult(getApiErpV1TicketsTypes({ client }), 'erp.tickets.types')
 		},
 		/**
 		 * Upload one or more documents or images into the given ticket.
@@ -69,9 +69,9 @@ export function createTicketsResource(client: Client) {
 			ticketId: number,
 			files: TicketUploadInput | UploadTicketFileBody,
 			options: TicketUploadOptions = {},
-		): Promise<PostApiErpV1TicketsTicketIdUploadResponse> {
-			return ensureData(
-				await postApiErpV1TicketsTicketIdUpload({
+		): Promise<TanssResult<PostApiErpV1TicketsTicketIdUploadResponse>> {
+			return toResult(
+				postApiErpV1TicketsTicketIdUpload({
 					path: { ticketId },
 					body: toTicketUploadBody(files, options),
 					client,
