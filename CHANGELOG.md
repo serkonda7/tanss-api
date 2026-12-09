@@ -1,5 +1,6 @@
 # Changelog
-## Unreleased
+## 0.6.0
+_2026-12-09_
 
 - **breaking:** all `TanssClient` / `TanssErpClient` methods now resolve to a [`better-result`](https://better-result.dev)
   `Result` (exported type `TanssResult<T>`) instead of throwing: `Ok` with the response body, `Err` with a
