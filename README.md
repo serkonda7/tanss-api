@@ -1,4 +1,7 @@
 # tanss-api
+
+> **⚠️ Moved:** This package now lives in the [conex monorepo](https://github.com/serkonda7/conex/tree/main/packages/tanss-api). Development continues there; this repository is no longer maintained.
+
 [![CI][ci-badge]][ci-status]
 [![npm version][npm-badge]][npm-link]
 [![npm updated][npm-date-badge]][npm-link]
